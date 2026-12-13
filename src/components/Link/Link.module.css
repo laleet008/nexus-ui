@@ -1,0 +1,68 @@
+.link {
+  display: inline;
+  font: inherit;
+  color: var(--nx-color-fg-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--nx-border-width-thin);
+  text-underline-offset: 0.2em;
+  border-radius: var(--nx-radius-xs);
+  cursor: pointer;
+  transition:
+    color var(--nx-duration-fast) var(--nx-ease-standard),
+    text-decoration-thickness var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.link:hover {
+  color: var(--nx-color-fg-link-hover);
+  text-decoration-thickness: var(--nx-border-width-thick);
+}
+
+.link:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-border-width-thin);
+}
+
+.link[data-variant='subtle'] {
+  color: inherit;
+  text-decoration-color: var(--nx-color-border-strong);
+}
+
+.link[data-variant='subtle']:hover {
+  text-decoration-color: currentColor;
+}
+
+.link[data-variant='standalone'] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-space-1);
+  font-weight: var(--nx-font-weight-medium);
+  text-decoration-line: none;
+}
+
+.link[data-variant='standalone']:hover {
+  text-decoration-line: underline;
+}
+
+.link[aria-current='page'] {
+  font-weight: var(--nx-font-weight-semibold);
+  color: var(--nx-color-fg);
+  text-decoration-line: none;
+}
+
+.icon {
+  display: inline-block;
+  inline-size: 0.85em;
+  block-size: 0.85em;
+  margin-inline-start: var(--nx-space-1);
+  vertical-align: -0.05em;
+}
+
+[dir='rtl'] .icon {
+  transform: scaleX(-1);
+}
+
+@media (forced-colors: active) {
+  .link {
+    color: LinkText;
+  }
+}

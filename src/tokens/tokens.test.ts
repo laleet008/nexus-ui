@@ -55,9 +55,19 @@ describe('design tokens', () => {
     (_name, path) => {
       const css = stripComments(readFileSync(path, 'utf8'));
       const local = new Set(Array.from(css.matchAll(/(--nx-[a-z0-9-]+)\s*:/g), (m) => m[1]));
-      const used = Array.from(css.matchAll(/var\((--nx-[a-z0-9-]+)/g), (m) => m[1]);
+      // var(--x, fallback) is an optional hook set by inline styles; only
+      // references without a fallback must resolve to a defined token.
+      const used = Array.from(css.matchAll(/var\((--nx-[a-z0-9-]+)\s*\)/g), (m) => m[1]);
       const missing = used.filter((token) => !definedTokens.has(token) && !local.has(token));
       expect(missing).toEqual([]);
+      // Global design-token names must exist even when a fallback is given.
+      const globalGroups =
+        /^--nx-(color|space|font|line-height|letter-spacing|radius|shadow|z|duration|ease|size|border-width|focus)-/;
+      const withFallback = Array.from(
+        css.matchAll(/var\((--nx-[a-z0-9-]+)\s*,/g),
+        (m) => m[1] ?? '',
+      ).filter((token) => globalGroups.test(token));
+      expect(withFallback.filter((token) => !definedTokens.has(token))).toEqual([]);
     },
   );
 

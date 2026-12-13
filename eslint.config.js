@@ -41,6 +41,17 @@ export default tseslint.config(
     ...jsxA11y.flatConfigs.strict,
   },
   {
+    files: ['**/*.tsx'],
+    rules: {
+      // Scrollable regions must be keyboard focusable (WCAG 2.1.1, axe
+      // scrollable-region-focusable) and APG tab panels take focus.
+      'jsx-a11y/no-noninteractive-tabindex': [
+        'error',
+        { tags: [], roles: ['tabpanel', 'region'], allowExpressionValues: true },
+      ],
+    },
+  },
+  {
     files: ['**/*.test.{ts,tsx}', 'e2e/**/*.ts'],
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',

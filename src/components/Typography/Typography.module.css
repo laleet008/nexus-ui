@@ -1,0 +1,122 @@
+.root {
+  margin: 0;
+  font-family: var(--nx-font-sans);
+  font-size: var(--nx-text-size, var(--nx-font-size-md));
+  font-weight: var(--nx-text-weight, var(--nx-font-weight-regular));
+  line-height: var(--nx-line-height-normal);
+  color: var(--nx-text-color, var(--nx-color-fg));
+  overflow-wrap: break-word;
+}
+
+.heading {
+  --nx-text-weight: var(--nx-font-weight-semibold);
+  line-height: var(--nx-line-height-tight);
+  letter-spacing: var(--nx-letter-spacing-tight);
+  text-wrap: balance;
+}
+
+.text {
+  text-wrap: pretty;
+}
+
+.mono {
+  font-family: var(--nx-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.root[data-size='2xs'] {
+  --nx-text-size: var(--nx-font-size-2xs);
+}
+.root[data-size='xs'] {
+  --nx-text-size: var(--nx-font-size-xs);
+}
+.root[data-size='sm'] {
+  --nx-text-size: var(--nx-font-size-sm);
+}
+.root[data-size='md'] {
+  --nx-text-size: var(--nx-font-size-md);
+}
+.root[data-size='lg'] {
+  --nx-text-size: var(--nx-font-size-lg);
+}
+.root[data-size='xl'] {
+  --nx-text-size: var(--nx-font-size-xl);
+}
+.root[data-size='2xl'] {
+  --nx-text-size: var(--nx-font-size-2xl);
+}
+.root[data-size='3xl'] {
+  --nx-text-size: var(--nx-font-size-3xl);
+}
+.root[data-size='4xl'] {
+  --nx-text-size: var(--nx-font-size-4xl);
+}
+.root[data-size='5xl'] {
+  --nx-text-size: var(--nx-font-size-5xl);
+}
+
+.text[data-size='3xl'],
+.text[data-size='4xl'],
+.text[data-size='5xl'] {
+  line-height: var(--nx-line-height-tight);
+}
+
+.root[data-weight='regular'] {
+  --nx-text-weight: var(--nx-font-weight-regular);
+}
+.root[data-weight='medium'] {
+  --nx-text-weight: var(--nx-font-weight-medium);
+}
+.root[data-weight='semibold'] {
+  --nx-text-weight: var(--nx-font-weight-semibold);
+}
+.root[data-weight='bold'] {
+  --nx-text-weight: var(--nx-font-weight-bold);
+}
+
+.root[data-tone='muted'] {
+  --nx-text-color: var(--nx-color-fg-muted);
+}
+.root[data-tone='subtle'] {
+  --nx-text-color: var(--nx-color-fg-subtle);
+}
+.root[data-tone='accent'] {
+  --nx-text-color: var(--nx-color-accent-fg);
+}
+.root[data-tone='success'] {
+  --nx-text-color: var(--nx-color-success-fg);
+}
+.root[data-tone='warning'] {
+  --nx-text-color: var(--nx-color-warning-fg);
+}
+.root[data-tone='danger'] {
+  --nx-text-color: var(--nx-color-danger-fg);
+}
+.root[data-tone='inherit'] {
+  color: inherit;
+}
+
+.root[data-align='start'] {
+  text-align: start;
+}
+.root[data-align='center'] {
+  text-align: center;
+}
+.root[data-align='end'] {
+  text-align: end;
+}
+
+.root[data-truncate='line'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.root[data-truncate='lines'] {
+  --nx-text-lines: 2;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--nx-text-lines);
+  line-clamp: var(--nx-text-lines);
+}

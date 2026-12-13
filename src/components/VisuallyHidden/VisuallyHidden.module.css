@@ -1,0 +1,22 @@
+.root {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+
+.focusable:focus,
+.focusable:focus-within {
+  position: fixed;
+  inset-block-start: var(--nx-space-2);
+  inset-inline-start: var(--nx-space-2);
+  z-index: var(--nx-z-tooltip);
+  width: auto;
+  height: auto;
+  padding: var(--nx-space-2) var(--nx-space-4);
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  color: var(--nx-color-on-accent);
+  background-color: var(--nx-color-accent);
+  border-radius: var(--nx-radius-control);
+  box-shadow: var(--nx-shadow-lg);
+}
