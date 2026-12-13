@@ -7,3 +7,4 @@ export { usePresence, type PresenceState } from './usePresence';
 export { useMediaQuery, usePrefersReducedMotion } from './useMediaQuery';
 export { useTypeahead } from './useTypeahead';
 export { useResizeObserver } from './useResizeObserver';
+export { useRovingTabIndex } from './useRovingTabIndex';

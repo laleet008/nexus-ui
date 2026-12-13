@@ -1,0 +1,83 @@
+.root {
+  --nx-pin-size: var(--nx-size-control-md);
+  --nx-pin-font-size: var(--nx-font-size-lg);
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-2);
+}
+
+.root[data-size='sm'] {
+  --nx-pin-size: var(--nx-size-control-sm);
+  --nx-pin-font-size: var(--nx-font-size-md);
+
+  gap: var(--nx-space-1-5);
+}
+
+.root[data-size='lg'] {
+  --nx-pin-size: var(--nx-size-control-lg);
+  --nx-pin-font-size: var(--nx-font-size-2xl);
+
+  gap: var(--nx-space-3);
+}
+
+.box {
+  inline-size: calc(var(--nx-pin-size) + var(--nx-space-1));
+  block-size: calc(var(--nx-pin-size) + var(--nx-space-2));
+  padding: 0;
+  border: var(--nx-border-width-thin) solid var(--nx-color-border-control);
+  border-radius: var(--nx-radius-control);
+  background: var(--nx-color-surface);
+  box-shadow: var(--nx-shadow-control);
+  color: var(--nx-color-fg);
+  font-family: var(--nx-font-mono);
+  font-size: var(--nx-pin-font-size);
+  font-weight: var(--nx-font-weight-semibold);
+  text-align: center;
+  caret-color: var(--nx-color-accent);
+  transition:
+    border-color var(--nx-duration-fast) var(--nx-ease-standard),
+    box-shadow var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.box::placeholder {
+  color: var(--nx-color-fg-subtle);
+}
+
+.box:hover:not(:disabled) {
+  border-color: var(--nx-color-border-control-hover);
+}
+
+.box:focus-visible {
+  outline: none;
+  border-color: var(--nx-color-accent);
+  box-shadow: 0 0 0 var(--nx-focus-ring-width) var(--nx-color-focus-ring);
+}
+
+.box[data-filled] {
+  border-color: var(--nx-color-accent-border);
+  background: var(--nx-color-accent-subtle);
+}
+
+.root[data-invalid] .box {
+  border-color: var(--nx-color-danger);
+  background: var(--nx-color-surface);
+}
+
+.root[data-invalid] .box:focus-visible {
+  box-shadow: 0 0 0 var(--nx-focus-ring-width) var(--nx-color-danger-border);
+}
+
+.box:disabled {
+  cursor: not-allowed;
+  border-color: var(--nx-color-border-subtle);
+  background: var(--nx-color-bg-muted);
+  color: var(--nx-color-fg-disabled);
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .box:focus-visible {
+    outline: var(--nx-focus-ring-width) solid Highlight;
+  }
+}

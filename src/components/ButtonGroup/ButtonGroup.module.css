@@ -1,0 +1,54 @@
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-2);
+  align-items: center;
+}
+
+.group[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.group[data-attached] {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+/* Joined buttons share borders; the focused or pressed one is raised so its outline shows. */
+.group[data-attached] > * {
+  border-radius: 0;
+}
+
+.group[data-attached] > *:focus-visible,
+.group[data-attached] > *[aria-pressed='true'] {
+  z-index: var(--nx-z-raised);
+}
+
+.group[data-attached][data-orientation='horizontal'] > * + * {
+  margin-inline-start: calc(-1 * var(--nx-border-width-thin));
+}
+
+.group[data-attached][data-orientation='horizontal'] > :first-child {
+  border-start-start-radius: var(--nx-radius-control);
+  border-end-start-radius: var(--nx-radius-control);
+}
+
+.group[data-attached][data-orientation='horizontal'] > :last-child {
+  border-start-end-radius: var(--nx-radius-control);
+  border-end-end-radius: var(--nx-radius-control);
+}
+
+.group[data-attached][data-orientation='vertical'] > * + * {
+  margin-block-start: calc(-1 * var(--nx-border-width-thin));
+}
+
+.group[data-attached][data-orientation='vertical'] > :first-child {
+  border-start-start-radius: var(--nx-radius-control);
+  border-start-end-radius: var(--nx-radius-control);
+}
+
+.group[data-attached][data-orientation='vertical'] > :last-child {
+  border-end-start-radius: var(--nx-radius-control);
+  border-end-end-radius: var(--nx-radius-control);
+}

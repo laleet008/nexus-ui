@@ -1,0 +1,108 @@
+.root {
+  --nx-checkbox-size: var(--nx-size-icon-lg);
+}
+
+.root[data-size='sm'] {
+  --nx-checkbox-size: var(--nx-size-icon-md);
+  font-size: var(--nx-font-size-xs);
+}
+
+.root[data-size='lg'] {
+  --nx-checkbox-size: var(--nx-size-xs);
+  font-size: var(--nx-font-size-md);
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--nx-checkbox-size);
+  block-size: var(--nx-checkbox-size);
+  margin-block-start: var(--nx-space-0-5);
+}
+
+.box {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--nx-color-on-accent);
+  pointer-events: none;
+  background-color: var(--nx-color-surface);
+  border: var(--nx-border-width-thick) solid var(--nx-color-border-control);
+  border-radius: var(--nx-radius-sm);
+  transition:
+    background-color var(--nx-duration-fast) var(--nx-ease-standard),
+    border-color var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.mark {
+  inline-size: 80%;
+  block-size: 80%;
+  stroke-width: 3;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--nx-duration-fast) var(--nx-ease-standard),
+    transform var(--nx-duration-fast) var(--nx-ease-emphasized);
+}
+
+.input:hover:not(:disabled) + .box {
+  border-color: var(--nx-color-border-control-hover);
+}
+
+.input:checked + .box,
+.input:indeterminate + .box {
+  background-color: var(--nx-color-accent);
+  border-color: var(--nx-color-accent);
+}
+
+.input:checked:hover:not(:disabled) + .box,
+.input:indeterminate:hover:not(:disabled) + .box {
+  background-color: var(--nx-color-accent-hover);
+  border-color: var(--nx-color-accent-hover);
+}
+
+.input:checked + .box .mark,
+.input:indeterminate + .box .mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.input:focus-visible + .box {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.root[data-invalid] .box {
+  border-color: var(--nx-color-danger);
+}
+
+.input:disabled + .box {
+  background-color: var(--nx-color-bg-muted);
+  border-color: var(--nx-color-border);
+}
+
+.input:disabled:checked + .box,
+.input:disabled:indeterminate + .box {
+  color: var(--nx-color-fg-disabled);
+  background-color: var(--nx-color-bg-muted);
+}
+
+@media (forced-colors: active) {
+  .box {
+    border-color: CanvasText;
+  }
+  .input:checked + .box,
+  .input:indeterminate + .box {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+  .input:disabled + .box {
+    border-color: GrayText;
+  }
+}

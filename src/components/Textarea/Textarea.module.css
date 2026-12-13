@@ -1,0 +1,42 @@
+.root {
+  display: grid;
+  gap: var(--nx-space-1);
+}
+
+.control {
+  align-items: stretch;
+  padding-block: var(--nx-space-2);
+}
+
+.textarea {
+  min-block-size: auto;
+  line-height: var(--nx-line-height-normal);
+}
+
+.textarea[data-resize='none'] {
+  resize: none;
+}
+
+.textarea[data-resize='vertical'] {
+  resize: vertical;
+}
+
+.textarea[data-resize='both'] {
+  resize: both;
+}
+
+.counter {
+  justify-self: end;
+  font-size: var(--nx-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--nx-color-fg-muted);
+}
+
+.counter[data-warning] {
+  color: var(--nx-color-warning-fg);
+  font-weight: var(--nx-font-weight-medium);
+}
+
+.counter[data-over] {
+  color: var(--nx-color-danger-fg);
+}

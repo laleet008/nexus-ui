@@ -1,0 +1,30 @@
+.end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-space-1-5);
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--nx-size-xs);
+  block-size: var(--nx-size-xs);
+  padding: 0;
+  font-size: var(--nx-size-icon-sm);
+  color: var(--nx-color-fg-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--nx-radius-full);
+}
+
+.clear:hover {
+  color: var(--nx-color-fg);
+  background-color: var(--nx-color-surface-hover);
+}
+
+.clear:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: 0;
+}

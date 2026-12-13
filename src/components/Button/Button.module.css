@@ -1,0 +1,226 @@
+.button {
+  --nx-btn-height: var(--nx-size-control-md);
+  --nx-btn-padding: var(--nx-space-4);
+  --nx-btn-font-size: var(--nx-font-size-sm);
+  --nx-btn-gap: var(--nx-space-2);
+  --nx-btn-bg: var(--nx-color-surface);
+  --nx-btn-bg-hover: var(--nx-color-surface-hover);
+  --nx-btn-bg-active: var(--nx-color-surface-pressed);
+  --nx-btn-fg: var(--nx-color-fg);
+  --nx-btn-border: var(--nx-color-border-control);
+  --nx-btn-shadow: var(--nx-shadow-control);
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--nx-btn-height);
+  min-inline-size: var(--nx-btn-height);
+  padding-inline: var(--nx-btn-padding);
+  margin: 0;
+  font-family: var(--nx-font-sans);
+  font-size: var(--nx-btn-font-size);
+  font-weight: var(--nx-font-weight-semibold);
+  line-height: var(--nx-line-height-none);
+  color: var(--nx-btn-fg);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--nx-btn-bg);
+  border: var(--nx-border-width-thin) solid var(--nx-btn-border);
+  border-radius: var(--nx-radius-control);
+  box-shadow: var(--nx-btn-shadow);
+  transition:
+    background-color var(--nx-duration-fast) var(--nx-ease-standard),
+    border-color var(--nx-duration-fast) var(--nx-ease-standard),
+    color var(--nx-duration-fast) var(--nx-ease-standard),
+    transform var(--nx-duration-instant) var(--nx-ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:hover:not([data-disabled], [data-loading]) {
+  background-color: var(--nx-btn-bg-hover);
+}
+
+.button:active:not([data-disabled], [data-loading]) {
+  background-color: var(--nx-btn-bg-active);
+  transform: translateY(var(--nx-border-width-thin));
+}
+
+.button:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+/* Variants */
+.button[data-variant='primary'] {
+  --nx-btn-bg: var(--nx-color-accent);
+  --nx-btn-bg-hover: var(--nx-color-accent-hover);
+  --nx-btn-bg-active: var(--nx-color-accent-active);
+  --nx-btn-fg: var(--nx-color-on-accent);
+  --nx-btn-border: var(--nx-color-accent);
+  --nx-btn-shadow: var(--nx-shadow-sm);
+}
+
+.button[data-variant='danger'] {
+  --nx-btn-bg: var(--nx-color-danger);
+  --nx-btn-bg-hover: var(--nx-color-danger-hover);
+  --nx-btn-bg-active: var(--nx-color-danger-hover);
+  --nx-btn-fg: var(--nx-color-on-danger);
+  --nx-btn-border: var(--nx-color-danger);
+  --nx-btn-shadow: var(--nx-shadow-sm);
+}
+
+.button[data-variant='outline'] {
+  --nx-btn-bg: transparent;
+  --nx-btn-bg-hover: var(--nx-color-accent-subtle);
+  --nx-btn-bg-active: var(--nx-color-accent-muted);
+  --nx-btn-fg: var(--nx-color-accent-fg);
+  --nx-btn-border: var(--nx-color-accent);
+  --nx-btn-shadow: none;
+}
+
+.button[data-variant='ghost'] {
+  --nx-btn-bg: transparent;
+  --nx-btn-border: transparent;
+  --nx-btn-shadow: none;
+}
+
+.button[data-variant='link'] {
+  --nx-btn-bg: transparent;
+  --nx-btn-bg-hover: transparent;
+  --nx-btn-bg-active: transparent;
+  --nx-btn-fg: var(--nx-color-fg-link);
+  --nx-btn-border: transparent;
+  --nx-btn-shadow: none;
+  --nx-btn-padding: var(--nx-space-1);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.button[data-variant='link']:hover:not([data-disabled]) {
+  --nx-btn-fg: var(--nx-color-fg-link-hover);
+}
+
+/* Toggle buttons */
+.button[aria-pressed='true'] {
+  --nx-btn-bg: var(--nx-color-accent-subtle);
+  --nx-btn-bg-hover: var(--nx-color-accent-muted);
+  --nx-btn-fg: var(--nx-color-accent-fg);
+  --nx-btn-border: var(--nx-color-accent);
+}
+
+/* Sizes */
+.button[data-size='xs'] {
+  --nx-btn-height: var(--nx-size-control-xs);
+  --nx-btn-padding: var(--nx-space-2);
+  --nx-btn-font-size: var(--nx-font-size-xs);
+  --nx-btn-gap: var(--nx-space-1);
+}
+
+.button[data-size='sm'] {
+  --nx-btn-height: var(--nx-size-control-sm);
+  --nx-btn-padding: var(--nx-space-3);
+  --nx-btn-font-size: var(--nx-font-size-xs);
+  --nx-btn-gap: var(--nx-space-1-5);
+}
+
+.button[data-size='lg'] {
+  --nx-btn-height: var(--nx-size-control-lg);
+  --nx-btn-padding: var(--nx-space-6);
+  --nx-btn-font-size: var(--nx-font-size-md);
+}
+
+.button[data-full-width] {
+  display: flex;
+  inline-size: 100%;
+}
+
+.button[data-icon-only] {
+  --nx-btn-padding: 0;
+  inline-size: var(--nx-btn-height);
+}
+
+.button[data-icon-only] [data-icon-glyph] {
+  display: inline-flex;
+  font-size: var(--nx-size-icon-lg);
+}
+
+.button[data-icon-only][data-size='xs'] [data-icon-glyph],
+.button[data-icon-only][data-size='sm'] [data-icon-glyph] {
+  font-size: var(--nx-size-icon-md);
+}
+
+.button[data-shape='circle'] {
+  border-radius: var(--nx-radius-full);
+}
+
+/* States */
+.button[data-disabled] {
+  --nx-btn-bg: var(--nx-color-bg-muted);
+  --nx-btn-fg: var(--nx-color-fg-disabled);
+  --nx-btn-border: var(--nx-color-border);
+  --nx-btn-shadow: none;
+  cursor: not-allowed;
+}
+
+.button[data-disabled]:is([data-variant='ghost'], [data-variant='link']) {
+  --nx-btn-bg: transparent;
+  --nx-btn-border: transparent;
+}
+
+.button[data-loading] {
+  cursor: progress;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-btn-gap);
+}
+
+/* Keep the label in the accessibility tree while the spinner shows */
+.content[data-hidden] {
+  opacity: 0;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button[data-loading] .content:not([data-hidden]) {
+  padding-inline-start: calc(var(--nx-size-icon-md) + var(--nx-btn-gap));
+}
+
+.button[data-loading]:has(.content:not([data-hidden])) .spinner {
+  justify-content: flex-start;
+  padding-inline-start: var(--nx-btn-padding);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--nx-size-icon-md);
+}
+
+@media (forced-colors: active) {
+  .button {
+    border-color: ButtonText;
+  }
+  .button[data-disabled] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

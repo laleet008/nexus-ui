@@ -29,6 +29,11 @@ body {
   outline-offset: var(--nx-focus-ring-offset);
 }
 
+/* Icons that point in the reading direction (chevrons, arrows) mirror in RTL */
+[dir='rtl'] [data-directional] {
+  transform: scaleX(-1);
+}
+
 @media (forced-colors: active) {
   :focus-visible {
     outline-color: Highlight;

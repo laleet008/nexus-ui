@@ -1,0 +1,45 @@
+.stepper {
+  display: inline-flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
+  margin-block: calc(-1 * var(--nx-space-0-5));
+  margin-inline-end: calc(-1 * var(--nx-space-1));
+}
+
+.stepButton {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--nx-size-xs);
+  min-block-size: 0;
+  padding: 0;
+  font-size: var(--nx-size-icon-sm);
+  color: var(--nx-color-fg-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--nx-radius-sm);
+  transition: background-color var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.stepButton:hover:not(:disabled) {
+  color: var(--nx-color-fg);
+  background-color: var(--nx-color-surface-hover);
+}
+
+.stepButton:active:not(:disabled) {
+  background-color: var(--nx-color-surface-pressed);
+}
+
+.stepButton:disabled {
+  color: var(--nx-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .stepButton:disabled {
+    color: GrayText;
+  }
+}

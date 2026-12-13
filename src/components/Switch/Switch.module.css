@@ -1,0 +1,102 @@
+.root {
+  --nx-switch-height: var(--nx-size-xs);
+  --nx-switch-width: calc(var(--nx-switch-height) * 1.75);
+  --nx-switch-inset: var(--nx-space-0-5);
+  --nx-switch-thumb: calc(var(--nx-switch-height) - 2 * var(--nx-switch-inset));
+}
+
+.root[data-size='sm'] {
+  --nx-switch-height: var(--nx-size-icon-lg);
+  font-size: var(--nx-font-size-xs);
+}
+
+.root[data-label-position='start'] {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.track {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  inline-size: var(--nx-switch-width);
+  block-size: var(--nx-switch-height);
+  background-color: var(--nx-color-border-control);
+  border-radius: var(--nx-radius-full);
+  transition: background-color var(--nx-duration-normal) var(--nx-ease-standard);
+}
+
+.thumb {
+  position: absolute;
+  inset-inline-start: var(--nx-switch-inset);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--nx-switch-thumb);
+  block-size: var(--nx-switch-thumb);
+  color: var(--nx-color-accent);
+  pointer-events: none;
+  background-color: var(--nx-white);
+  border-radius: var(--nx-radius-full);
+  box-shadow: var(--nx-shadow-sm);
+  transition: inset-inline-start var(--nx-duration-normal) var(--nx-ease-emphasized);
+}
+
+.check {
+  inline-size: 70%;
+  block-size: 70%;
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.input:checked + .thumb {
+  inset-inline-start: calc(100% - var(--nx-switch-thumb) - var(--nx-switch-inset));
+}
+
+.input:checked + .thumb .check {
+  opacity: 1;
+}
+
+.track:has(.input:checked) {
+  background-color: var(--nx-color-accent);
+}
+
+.track:has(.input:hover:not(:disabled)) {
+  background-color: var(--nx-color-border-control-hover);
+}
+
+.track:has(.input:checked:hover:not(:disabled)) {
+  background-color: var(--nx-color-accent-hover);
+}
+
+.track:has(.input:focus-visible) {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.track:has(.input:disabled) {
+  background-color: var(--nx-color-bg-muted);
+}
+
+.input:disabled + .thumb {
+  color: var(--nx-color-fg-disabled);
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .track {
+    border: var(--nx-border-width-thin) solid CanvasText;
+  }
+  .track:has(.input:checked) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+  .thumb {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    border: var(--nx-border-width-thin) solid CanvasText;
+  }
+}

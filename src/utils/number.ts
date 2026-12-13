@@ -35,5 +35,6 @@ export function formatBytes(bytes: number): string {
     value /= 1024;
     unit += 1;
   }
-  return `${value.toFixed(value < 10 ? 1 : 0)} ${units[unit] ?? 'TB'}`;
+  // One decimal below 10, without a trailing ".0": 1.5 KB, 2 KB, 50 MB.
+  return `${String(Number(value.toFixed(value < 10 ? 1 : 0)))} ${units[unit] ?? 'TB'}`;
 }

@@ -29,20 +29,20 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Inputs
 
-- [ ] Button
-- [ ] IconButton
-- [ ] ButtonGroup
-- [ ] Input
-- [ ] Textarea
-- [ ] NumberInput
-- [ ] PasswordInput
-- [ ] SearchInput
-- [ ] Checkbox
-- [ ] RadioGroup
-- [ ] Switch
-- [ ] Slider
-- [ ] FileUpload
-- [ ] PinInput
+- [x] Button
+- [x] IconButton
+- [x] ButtonGroup
+- [x] Input
+- [x] Textarea
+- [x] NumberInput
+- [x] PasswordInput
+- [x] SearchInput
+- [x] Checkbox
+- [x] RadioGroup
+- [x] Switch
+- [x] Slider
+- [x] FileUpload
+- [x] PinInput
 
 ## Selection and dates
 
@@ -81,7 +81,7 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 - [ ] Alert
 - [ ] Toast
 - [ ] Progress
-- [ ] Spinner
+- [x] Spinner (built with Inputs for Button loading)
 - [ ] Skeleton
 - [ ] EmptyState
 - [ ] Banner
@@ -110,5 +110,13 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 - [ ] Playwright e2e for key flows
 - [ ] GitHub Actions CI
 - [ ] netlify.toml, .nvmrc, LICENSE, README
-- [ ] Coverage ≥ 85% enforced
+- [x] Coverage ≥ 85% enforced
 - [ ] `count:loc` ≥ 25,000
+
+## Log
+
+- Foundation, Utilities, Layout: committed (f8ec126, fefe81c, cd44e8c).
+- Inputs: 14 components plus Spinner. 288 tests pass; coverage 96% statements / 92% branches; lint,
+  typecheck, library build and Storybook build clean. `count:loc` 13,402 at this point.
+- Next: Selection and dates (Select first; it sets up the listbox pattern reused by Combobox and
+  MultiSelect).

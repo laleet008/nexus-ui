@@ -1,0 +1,198 @@
+.root {
+  --nx-slider-track: var(--nx-space-1-5);
+  --nx-slider-thumb: var(--nx-size-icon-lg);
+  box-sizing: border-box;
+  display: flex;
+  padding-block: var(--nx-space-2);
+  touch-action: none;
+  user-select: none;
+}
+
+.root[data-size='sm'] {
+  --nx-slider-track: var(--nx-space-1);
+  --nx-slider-thumb: var(--nx-size-icon-md);
+}
+
+.root[data-orientation='horizontal'] {
+  inline-size: 100%;
+}
+
+.root[data-orientation='vertical'] {
+  block-size: var(--nx-slider-height, 12rem);
+  padding-block: 0;
+  padding-inline: var(--nx-space-2);
+}
+
+.root:has(.markLabel) {
+  padding-block-end: var(--nx-space-6);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-block-size: var(--nx-slider-thumb);
+  cursor: pointer;
+}
+
+.root[data-orientation='vertical'] .control {
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: var(--nx-slider-thumb);
+}
+
+.root[data-disabled] .control {
+  cursor: not-allowed;
+}
+
+.track {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background-color: var(--nx-color-bg-muted);
+  border-radius: var(--nx-radius-full);
+}
+
+.root[data-orientation='horizontal'] .track {
+  block-size: var(--nx-slider-track);
+}
+
+.root[data-orientation='vertical'] .track {
+  inline-size: var(--nx-slider-track);
+  block-size: 100%;
+}
+
+.range {
+  position: absolute;
+  background-color: var(--nx-color-accent);
+  border-radius: inherit;
+}
+
+.root[data-orientation='horizontal'] .range {
+  inset-block: 0;
+  inset-inline-start: var(--nx-slider-start, 0%);
+  inset-inline-end: var(--nx-slider-end, 0%);
+}
+
+.root[data-orientation='vertical'] .range {
+  inset-inline: 0;
+  inset-block-end: var(--nx-slider-start, 0%);
+  inset-block-start: var(--nx-slider-end, 0%);
+}
+
+.root[data-disabled] .range {
+  background-color: var(--nx-color-fg-disabled);
+}
+
+.thumb {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--nx-slider-thumb);
+  block-size: var(--nx-slider-thumb);
+  background-color: var(--nx-color-surface-raised);
+  border: var(--nx-border-width-thick) solid var(--nx-color-accent);
+  border-radius: var(--nx-radius-full);
+  box-shadow: var(--nx-shadow-sm);
+  transition:
+    transform var(--nx-duration-fast) var(--nx-ease-standard),
+    box-shadow var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.root[data-orientation='horizontal'] .thumb {
+  inset-inline-start: calc(var(--nx-slider-pos, 0%) - var(--nx-slider-thumb) / 2);
+}
+
+.root[data-orientation='vertical'] .thumb {
+  inset-block-end: calc(var(--nx-slider-pos, 0%) - var(--nx-slider-thumb) / 2);
+}
+
+.thumb:hover,
+.thumb[data-active] {
+  transform: scale(1.1);
+  box-shadow: var(--nx-shadow-md);
+}
+
+.thumb:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.root[data-disabled] .thumb {
+  border-color: var(--nx-color-fg-disabled);
+  box-shadow: none;
+  transform: none;
+}
+
+.bubble {
+  position: absolute;
+  inset-block-end: calc(100% + var(--nx-space-1-5));
+  inset-inline-start: 50%;
+  padding: var(--nx-space-0-5) var(--nx-space-1-5);
+  font-size: var(--nx-font-size-xs);
+  font-weight: var(--nx-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--nx-color-fg-inverse);
+  white-space: nowrap;
+  background-color: var(--nx-color-bg-emphasis);
+  border-radius: var(--nx-radius-sm);
+  translate: -50% 0;
+}
+
+[dir='rtl'] .bubble {
+  translate: 50% 0;
+}
+
+.mark {
+  position: absolute;
+  inline-size: var(--nx-space-1);
+  block-size: var(--nx-space-1);
+  pointer-events: none;
+  background-color: var(--nx-color-border-strong);
+  border-radius: var(--nx-radius-full);
+}
+
+.mark[data-active] {
+  background-color: var(--nx-color-on-accent);
+}
+
+.root[data-orientation='horizontal'] .mark {
+  inset-inline-start: calc(var(--nx-slider-pos, 0%) - var(--nx-space-0-5));
+}
+
+.root[data-orientation='vertical'] .mark {
+  inset-block-end: calc(var(--nx-slider-pos, 0%) - var(--nx-space-0-5));
+}
+
+.markLabel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--nx-space-3));
+  inset-inline-start: 50%;
+  font-size: var(--nx-font-size-xs);
+  color: var(--nx-color-fg-muted);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+[dir='rtl'] .markLabel {
+  translate: 50% 0;
+}
+
+.root[data-orientation='vertical'] .markLabel {
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + var(--nx-space-3));
+  translate: 0 -50%;
+}
+
+@media (forced-colors: active) {
+  .track {
+    border: var(--nx-border-width-thin) solid CanvasText;
+  }
+  .range {
+    background-color: Highlight;
+  }
+  .thumb {
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+}

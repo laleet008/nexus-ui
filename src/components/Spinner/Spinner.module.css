@@ -1,0 +1,57 @@
+.spinner {
+  --nx-spinner-size: var(--nx-size-icon-lg);
+  --nx-spinner-color: var(--nx-color-accent);
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--nx-spinner-size);
+  block-size: var(--nx-spinner-size);
+  color: var(--nx-spinner-color);
+  vertical-align: middle;
+}
+
+.spinner[data-size='xs'] {
+  --nx-spinner-size: var(--nx-size-icon-sm);
+}
+.spinner[data-size='sm'] {
+  --nx-spinner-size: var(--nx-size-icon-md);
+}
+.spinner[data-size='lg'] {
+  --nx-spinner-size: var(--nx-size-sm);
+}
+.spinner[data-size='xl'] {
+  --nx-spinner-size: var(--nx-size-lg);
+}
+
+.spinner[data-tone='current'] {
+  --nx-spinner-color: currentColor;
+}
+.spinner[data-tone='muted'] {
+  --nx-spinner-color: var(--nx-color-fg-muted);
+}
+
+.svg {
+  inline-size: 100%;
+  block-size: 100%;
+  animation: nx-spin var(--nx-duration-spin) var(--nx-ease-linear) infinite;
+}
+
+.track {
+  stroke: currentColor;
+  opacity: 0.2;
+}
+
+.arc {
+  stroke: currentColor;
+}
+
+@keyframes nx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (forced-colors: active) {
+  .spinner {
+    --nx-spinner-color: CanvasText;
+  }
+}

@@ -1,0 +1,38 @@
+.wrapper {
+  cursor: text;
+}
+
+.wrapper[data-disabled] {
+  cursor: not-allowed;
+}
+
+.input {
+  text-overflow: ellipsis;
+}
+
+/* Hide native search decorations: SearchInput provides its own clear button */
+.input[type='search']::-webkit-search-cancel-button,
+.input[type='search']::-webkit-search-decoration {
+  appearance: none;
+}
+
+.input[type='number']::-webkit-inner-spin-button,
+.input[type='number']::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.adornment {
+  gap: var(--nx-space-1);
+  font-size: var(--nx-font-size-sm);
+  white-space: nowrap;
+}
+
+.adornment svg {
+  inline-size: var(--nx-size-icon-md);
+  block-size: var(--nx-size-icon-md);
+}
+
+.adornment[data-position='end'] {
+  margin-inline-end: calc(-1 * var(--nx-space-1));
+}

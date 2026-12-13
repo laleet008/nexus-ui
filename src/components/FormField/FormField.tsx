@@ -78,7 +78,12 @@ export function useFieldControl({
     required: required ?? field?.required ?? false,
     disabled: disabled ?? field?.disabled ?? false,
     readOnly: readOnly ?? field?.readOnly ?? false,
-    describedBy: joinIds(describedBy, field?.descriptionId, isInvalid ? field?.errorId : undefined),
+    // In fieldset groups the description and error are linked on the fieldset,
+    // so child controls do not repeat them.
+    describedBy:
+      field && !field.isGroup
+        ? joinIds(describedBy, field.descriptionId, isInvalid ? field.errorId : undefined)
+        : joinIds(describedBy),
     labelledBy: field?.labelId,
   };
 }

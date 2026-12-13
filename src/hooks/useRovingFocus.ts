@@ -28,8 +28,8 @@ export function useRovingFocus({
   return useCallback(
     (event: KeyboardEvent<HTMLElement>) => {
       const container = event.currentTarget;
-      const items = Array.from(
-        container.querySelectorAll<HTMLElement>(`${itemSelector}${ENABLED}`),
+      const items = Array.from(container.querySelectorAll<HTMLElement>(itemSelector)).filter(
+        (item) => item.matches(ENABLED),
       );
       if (items.length === 0) return;
       const currentIndex = items.findIndex(

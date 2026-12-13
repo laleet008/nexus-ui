@@ -198,3 +198,62 @@
     border-color: CanvasText;
   }
 }
+
+/* Label + description layout shared by Checkbox, Radio and Switch */
+.choice {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--nx-space-2-5);
+  font-family: var(--nx-font-sans);
+  font-size: var(--nx-font-size-sm);
+  line-height: var(--nx-line-height-snug);
+  color: var(--nx-color-fg);
+  cursor: pointer;
+}
+
+.choice[data-disabled] {
+  color: var(--nx-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.choiceText {
+  display: grid;
+  gap: var(--nx-space-0-5);
+  padding-block-start: var(--nx-space-0-5);
+}
+
+.choiceLabel {
+  font-weight: var(--nx-font-weight-medium);
+}
+
+.choiceDescription {
+  font-size: var(--nx-font-size-sm);
+  color: var(--nx-color-fg-muted);
+}
+
+.choice[data-disabled] .choiceDescription {
+  color: var(--nx-color-fg-disabled);
+}
+
+/* Native input stretched over the visual control: keeps semantics and the click target */
+.choiceInput {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choiceGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-3);
+}
+
+.choiceGroup[data-orientation='horizontal'] {
+  flex-flow: row wrap;
+  column-gap: var(--nx-space-6);
+}
