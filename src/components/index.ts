@@ -38,3 +38,12 @@ export * from './DatePicker';
 export * from './DateRangePicker';
 export * from './TimePicker';
 export * from './ColorPicker';
+// Overlays
+export * from './Modal';
+export * from './AlertDialog';
+export * from './Drawer';
+export * from './Popover';
+export * from './Tooltip';
+export * from './Menu';
+export * from './ContextMenu';
+export * from './CommandPalette';

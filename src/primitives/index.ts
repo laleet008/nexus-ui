@@ -13,3 +13,4 @@ export {
 } from './layerStack';
 export * from './listbox';
 export { FloatingPanel, type FloatingPanelProps } from './FloatingPanel';
+export { ModalLayer, type ModalLayerProps } from './ModalLayer';

@@ -1,4 +1,6 @@
 import {
+  useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   type HTMLAttributes,
@@ -11,6 +13,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { usePresence } from '../hooks/usePresence';
 import shared from '../styles/shared.module.css';
 import { cx } from '../utils/cx';
+import { focusElement, getTabbableElements } from '../utils/dom';
 import { useMergedRefs } from '../utils/refs';
 import { Portal } from './Portal';
 import { useFloatingPosition, type Placement } from './useFloatingPosition';
@@ -28,6 +31,12 @@ export interface FloatingPanelProps extends Omit<HTMLAttributes<HTMLDivElement>,
   gap?: number | undefined;
   /** Keep Tab inside the panel and move focus into it on open. */
   trapFocus?: boolean | undefined;
+  /**
+   * Without a trap, still move focus into the panel on open and back to the
+   * anchor on close (non-modal dialogs). Turn off for panels that should not
+   * take focus, such as hover cards.
+   */
+  moveFocus?: boolean | undefined;
   /** Element focused when the panel opens. */
   initialFocusRef?: RefObject<HTMLElement | null> | undefined;
   /** Element focused when the panel closes. Defaults to the element focused before opening. */
@@ -54,6 +63,7 @@ export function FloatingPanel({
   placement = 'bottom-start',
   gap,
   trapFocus = true,
+  moveFocus = true,
   initialFocusRef,
   finalFocusRef,
   arrow = false,
@@ -93,6 +103,24 @@ export function FloatingPanel({
     finalFocusRef,
   });
 
+  // Non-modal focus handling: move in on open, return to the anchor on close
+  // unless the person has already moved focus somewhere else.
+  const getInitialFocus = useEffectEvent(() => initialFocusRef?.current ?? null);
+  const getFinalFocus = useEffectEvent(() => finalFocusRef?.current ?? anchorRef.current);
+  const shouldMoveFocus = open && !trapFocus && moveFocus && presence.isMounted;
+  useEffect(() => {
+    const panel = presence.ref.current;
+    if (!shouldMoveFocus || !panel) return undefined;
+    focusElement(getInitialFocus() ?? getTabbableElements(panel)[0] ?? panel);
+    return () => {
+      const active = document.activeElement;
+      if (!active || active === document.body || panel.contains(active)) {
+        const target = getFinalFocus();
+        if (target) focusElement(target);
+      }
+    };
+  }, [shouldMoveFocus, presence.ref]);
+
   if (!presence.isMounted) return null;
 
   const side = floating.placement.split('-')[0] ?? 'bottom';
@@ -106,6 +134,7 @@ export function FloatingPanel({
         ref={setPanel}
         className={cx(shared.floatingSurface, styles.panel, className)}
         style={{ ...floating.floatingStyles, ...style }}
+        tabIndex={-1}
         data-state={presence.state}
         data-side={side}
       >

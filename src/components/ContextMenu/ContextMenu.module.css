@@ -1,0 +1,16 @@
+.trigger {
+  display: block;
+  border-radius: var(--nx-radius-md);
+  -webkit-touch-callout: none;
+}
+
+.trigger[data-state='open'] {
+  outline: var(--nx-border-width-thick) dashed var(--nx-color-border-strong);
+  outline-offset: var(--nx-space-1);
+}
+
+@media (forced-colors: active) {
+  .trigger[data-state='open'] {
+    outline-color: Highlight;
+  }
+}

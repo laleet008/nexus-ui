@@ -57,14 +57,14 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Overlays
 
-- [ ] Modal
-- [ ] AlertDialog
-- [ ] Drawer
-- [ ] Popover
-- [ ] Tooltip
-- [ ] Menu
-- [ ] ContextMenu
-- [ ] CommandPalette
+- [x] Modal
+- [x] AlertDialog
+- [x] Drawer
+- [x] Popover
+- [x] Tooltip
+- [x] Menu
+- [x] ContextMenu
+- [x] CommandPalette
 
 ## Navigation
 
@@ -123,4 +123,10 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
   (`src/primitives/listbox`) and FloatingPanel (`src/primitives/FloatingPanel.tsx`, reuse it for
   Popover). Layer stack now treats layers sharing an element as one overlay. 412 tests; coverage
   98% statements / 93% branches; `count:loc` 20,305.
-- Next: Overlays (Modal first; Popover should wrap FloatingPanel).
+- Overlays: 8 components. ModalLayer primitive (portal, backdrop, focus trap, scroll lock) backs
+  Modal, AlertDialog, Drawer and CommandPalette; Popover wraps FloatingPanel (now with
+  `moveFocus`). Menu exports `useMenuLevel` for ContextMenu, which anchors to a virtual element;
+  portalled menus copy the anchor's `dir`. CommandPalette has its own fuzzy matcher
+  (`CommandPalette/fuzzy.ts`). 515 tests; coverage 98.4% statements / 94% branches; `count:loc`
+  25,577.
+- Next: Navigation (Tabs first; reuse useRovingFocus).
