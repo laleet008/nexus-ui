@@ -1,0 +1,61 @@
+.trigger {
+  justify-content: space-between;
+  gap: var(--nx-space-2);
+  padding-inline: var(--nx-space-3) var(--nx-space-2);
+  color: var(--nx-color-fg);
+  text-align: start;
+  cursor: pointer;
+}
+
+.trigger[data-full-width] {
+  inline-size: 100%;
+}
+
+.trigger:not([data-full-width]) {
+  display: inline-flex;
+  min-inline-size: 10rem;
+}
+
+.trigger[data-disabled] {
+  cursor: not-allowed;
+}
+
+.value {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--nx-space-2);
+  min-inline-size: 0;
+}
+
+.trigger[data-placeholder] .value {
+  color: var(--nx-color-fg-subtle);
+}
+
+.trigger[data-disabled] .value {
+  color: var(--nx-color-fg-disabled);
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-size-icon-md);
+}
+
+.chevron {
+  flex: none;
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-size-icon-md);
+  transition: transform var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.trigger[data-open] .chevron {
+  transform: rotate(180deg);
+}

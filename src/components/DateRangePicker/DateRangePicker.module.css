@@ -1,0 +1,67 @@
+.root {
+  display: grid;
+  gap: var(--nx-space-1);
+  min-inline-size: 0;
+}
+
+.control {
+  gap: var(--nx-space-1);
+  padding-inline-end: var(--nx-space-1);
+}
+
+.input {
+  flex: 1 1 0;
+  min-inline-size: 7ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.separator {
+  flex: none;
+  color: var(--nx-color-fg-subtle);
+}
+
+.error {
+  color: var(--nx-color-danger-fg);
+  font-size: var(--nx-font-size-xs);
+}
+
+.panel {
+  padding: var(--nx-space-3);
+}
+
+.panelBody {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-4);
+}
+
+.presets {
+  display: grid;
+  align-content: start;
+  gap: var(--nx-space-0-5);
+  min-inline-size: 9rem;
+  margin: 0;
+  padding-inline: 0 var(--nx-space-3);
+  border-inline-end: var(--nx-border-width-thin) solid var(--nx-color-border-subtle);
+  list-style: none;
+}
+
+.preset {
+  justify-content: flex-start;
+}
+
+.status {
+  margin: var(--nx-space-2) 0 0;
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-xs);
+}
+
+@media (max-width: 40rem) {
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    inline-size: 100%;
+    padding-inline: 0;
+    border-inline-end: 0;
+  }
+}

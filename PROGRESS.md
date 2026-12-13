@@ -46,13 +46,14 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Selection and dates
 
-- [ ] Select
-- [ ] Combobox
-- [ ] MultiSelect
-- [ ] DatePicker
-- [ ] DateRangePicker
-- [ ] TimePicker
-- [ ] ColorPicker
+- [x] Select
+- [x] Combobox
+- [x] MultiSelect
+- [x] DatePicker
+- [x] DateRangePicker
+- [x] TimePicker
+- [x] ColorPicker
+- [x] Calendar / RangeCalendar (extra: shared by the date pickers, usable inline)
 
 ## Overlays
 
@@ -118,5 +119,8 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 - Foundation, Utilities, Layout: committed (f8ec126, fefe81c, cd44e8c).
 - Inputs: 14 components plus Spinner. 288 tests pass; coverage 96% statements / 92% branches; lint,
   typecheck, library build and Storybook build clean. `count:loc` 13,402 at this point.
-- Next: Selection and dates (Select first; it sets up the listbox pattern reused by Combobox and
-  MultiSelect).
+- Selection and dates: 7 components plus Calendar/RangeCalendar, a shared listbox layer
+  (`src/primitives/listbox`) and FloatingPanel (`src/primitives/FloatingPanel.tsx`, reuse it for
+  Popover). Layer stack now treats layers sharing an element as one overlay. 412 tests; coverage
+  98% statements / 93% branches; `count:loc` 20,305.
+- Next: Overlays (Modal first; Popover should wrap FloatingPanel).

@@ -20,6 +20,7 @@ const definedTokens = new Set(
 );
 const componentCss = [
   ...collectCss(join(srcDir, 'components')),
+  ...collectCss(join(srcDir, 'primitives')),
   join(srcDir, 'styles/shared.module.css'),
 ];
 

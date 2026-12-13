@@ -1,0 +1,10 @@
+.root {
+  display: grid;
+  gap: var(--nx-space-1);
+  min-inline-size: 0;
+}
+
+.error {
+  color: var(--nx-color-danger-fg);
+  font-size: var(--nx-font-size-xs);
+}

@@ -1,0 +1,28 @@
+.root {
+  display: grid;
+  gap: var(--nx-space-1);
+  min-inline-size: 0;
+}
+
+.control {
+  gap: var(--nx-space-1);
+  padding-inline-end: var(--nx-space-1);
+}
+
+.input {
+  min-inline-size: 7ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.trigger {
+  flex: none;
+}
+
+.error {
+  color: var(--nx-color-danger-fg);
+  font-size: var(--nx-font-size-xs);
+}
+
+.panel {
+  padding: var(--nx-space-3);
+}

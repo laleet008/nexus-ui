@@ -1,0 +1,56 @@
+.wrapper {
+  position: relative;
+  gap: var(--nx-space-1);
+  padding-inline-end: var(--nx-space-1);
+  cursor: text;
+}
+
+.wrapper[data-disabled] {
+  cursor: not-allowed;
+}
+
+.input {
+  text-overflow: ellipsis;
+}
+
+.adornment {
+  color: var(--nx-color-fg-muted);
+}
+
+.adornment svg {
+  inline-size: var(--nx-size-icon-md);
+  block-size: var(--nx-size-icon-md);
+}
+
+.iconButton {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--nx-size-control-xs);
+  block-size: var(--nx-size-control-xs);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nx-radius-sm);
+  background: transparent;
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-size-icon-md);
+  cursor: pointer;
+}
+
+.iconButton:hover:not(:disabled) {
+  background: var(--nx-color-surface-hover);
+  color: var(--nx-color-fg);
+}
+
+.iconButton:disabled {
+  cursor: not-allowed;
+  color: var(--nx-color-fg-disabled);
+}
+
+.chevron {
+  transition: transform var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.iconButton[data-open] .chevron {
+  transform: rotate(180deg);
+}

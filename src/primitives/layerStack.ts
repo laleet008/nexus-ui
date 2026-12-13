@@ -31,8 +31,20 @@ export function pushLayer(layer: Layer): () => void {
   };
 }
 
+function sharesElement(a: Layer, b: Layer): boolean {
+  const elements = a.getElements();
+  return b.getElements().some((element) => element && elements.includes(element));
+}
+
+/**
+ * True when no other overlay is open above this one. One overlay can register
+ * several layers (dismissal and focus trap), so layers above it that share an
+ * element with it count as the same overlay.
+ */
 export function isTopLayer(layer: Layer): boolean {
-  return stack[stack.length - 1] === layer;
+  const index = stack.indexOf(layer);
+  if (index === -1) return false;
+  return stack.slice(index + 1).every((higher) => sharesElement(layer, higher));
 }
 
 /** True when target lies inside a layer opened after the given one. */

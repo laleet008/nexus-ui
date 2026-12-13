@@ -1,0 +1,166 @@
+.root {
+  --nx-calendar-cell: var(--nx-size-control-md);
+
+  display: grid;
+  gap: var(--nx-space-3);
+  inline-size: max-content;
+  max-inline-size: 100%;
+  color: var(--nx-color-fg);
+  font-size: var(--nx-font-size-sm);
+}
+
+.months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-6);
+}
+
+.month {
+  display: grid;
+  gap: var(--nx-space-2);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--nx-space-2);
+}
+
+.navSpacer {
+  inline-size: var(--nx-size-control-sm);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--nx-font-size-sm);
+  font-weight: var(--nx-font-weight-semibold);
+  text-align: center;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: 0 var(--nx-space-0-5);
+  table-layout: fixed;
+}
+
+.weekday {
+  inline-size: var(--nx-calendar-cell);
+  padding-block-end: var(--nx-space-1);
+  color: var(--nx-color-fg-subtle);
+  font-size: var(--nx-font-size-xs);
+  font-weight: var(--nx-font-weight-medium);
+  text-align: center;
+}
+
+.empty {
+  block-size: var(--nx-calendar-cell);
+}
+
+.day {
+  position: relative;
+  inline-size: var(--nx-calendar-cell);
+  block-size: var(--nx-calendar-cell);
+  padding: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+}
+
+.dayNumber {
+  position: relative;
+  z-index: var(--nx-z-raised);
+  display: inline-grid;
+  place-items: center;
+  inline-size: calc(var(--nx-calendar-cell) - var(--nx-space-1));
+  block-size: calc(var(--nx-calendar-cell) - var(--nx-space-1));
+  border-radius: var(--nx-radius-full);
+  transition: background-color var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.day:hover:not([aria-disabled]) .dayNumber {
+  background: var(--nx-color-surface-hover);
+}
+
+.day:focus-visible .dayNumber {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-border-width-thin);
+}
+
+.day[data-outside] {
+  color: var(--nx-color-fg-subtle);
+}
+
+.day[aria-current='date'] .dayNumber {
+  font-weight: var(--nx-font-weight-bold);
+  box-shadow: inset 0 0 0 var(--nx-border-width-thin) var(--nx-color-accent-border);
+}
+
+.day[aria-disabled] {
+  color: var(--nx-color-fg-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Range band behind the day numbers */
+.day[data-in-range]::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--nx-space-0-5);
+  inset-inline: 0;
+  background: var(--nx-color-accent-subtle);
+}
+
+.day[data-range-start]::before {
+  inset-inline-start: 50%;
+}
+
+.day[data-range-end]::before {
+  inset-inline-end: 50%;
+}
+
+.day[data-range-start][data-range-end]::before {
+  display: none;
+}
+
+.day[aria-selected='true'] .dayNumber,
+.day[data-range-start] .dayNumber,
+.day[data-range-end] .dayNumber {
+  background: var(--nx-color-accent);
+  color: var(--nx-color-on-accent);
+  font-weight: var(--nx-font-weight-semibold);
+}
+
+.day[data-in-range][aria-selected='true']:not([data-range-start], [data-range-end]) .dayNumber {
+  background: transparent;
+  color: var(--nx-color-accent-fg);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--nx-space-2);
+  padding-block-start: var(--nx-space-3);
+  border-block-start: var(--nx-border-width-thin) solid var(--nx-color-border-subtle);
+}
+
+@media (forced-colors: active) {
+  .day[aria-selected='true'] .dayNumber,
+  .day[data-range-start] .dayNumber,
+  .day[data-range-end] .dayNumber {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .day[data-in-range]::before {
+    border-block: var(--nx-border-width-thin) solid Highlight;
+    background: transparent;
+  }
+
+  .day[aria-disabled] {
+    color: GrayText;
+  }
+}

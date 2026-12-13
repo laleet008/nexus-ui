@@ -1,0 +1,40 @@
+.panel {
+  max-inline-size: calc(100vw - var(--nx-space-4));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.panel:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.arrow {
+  position: absolute;
+  inline-size: var(--nx-space-2-5);
+  block-size: var(--nx-space-2-5);
+  background: inherit;
+  border: inherit;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.panel[data-side='bottom'] .arrow {
+  border-inline-end: 0;
+  border-block-end: 0;
+}
+
+.panel[data-side='top'] .arrow {
+  border-inline-start: 0;
+  border-block-start: 0;
+}
+
+.panel[data-side='left'] .arrow {
+  border-block-end: 0;
+  border-inline-start: 0;
+}
+
+.panel[data-side='right'] .arrow {
+  border-block-start: 0;
+  border-inline-end: 0;
+}

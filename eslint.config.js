@@ -43,6 +43,19 @@ export default tseslint.config(
   {
     files: ['**/*.tsx'],
     rules: {
+      // The WAI-ARIA composite widgets (listbox, grid, menu, tree, tabs) are
+      // built on list and table markup; these are jsx-a11y's recommended allowances.
+      'jsx-a11y/no-noninteractive-element-to-interactive-role': [
+        'error',
+        {
+          ul: ['listbox', 'menu', 'menubar', 'radiogroup', 'tablist', 'tree', 'treegrid'],
+          ol: ['listbox', 'menu', 'menubar', 'radiogroup', 'tablist', 'tree', 'treegrid'],
+          li: ['menuitem', 'menuitemradio', 'menuitemcheckbox', 'option', 'row', 'tab', 'treeitem'],
+          table: ['grid'],
+          td: ['gridcell'],
+          fieldset: ['radiogroup', 'presentation'],
+        },
+      ],
       // Scrollable regions must be keyboard focusable (WCAG 2.1.1, axe
       // scrollable-region-focusable) and APG tab panels take focus.
       'jsx-a11y/no-noninteractive-tabindex': [

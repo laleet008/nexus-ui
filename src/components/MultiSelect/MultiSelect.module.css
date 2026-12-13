@@ -1,0 +1,115 @@
+.wrapper {
+  gap: var(--nx-space-1);
+  block-size: auto;
+  padding-block: var(--nx-space-1);
+  padding-inline: var(--nx-space-1-5) var(--nx-space-2);
+  cursor: text;
+}
+
+.wrapper[data-disabled] {
+  cursor: not-allowed;
+}
+
+.values {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nx-space-1);
+  min-inline-size: 0;
+}
+
+.input {
+  flex: 1 1 6rem;
+  min-inline-size: 6rem;
+  min-block-size: var(--nx-size-control-xs);
+  padding-inline: var(--nx-space-1-5);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-space-0-5);
+  max-inline-size: 100%;
+  min-block-size: var(--nx-size-control-xs);
+  padding-inline: var(--nx-space-2) var(--nx-space-0-5);
+  border: var(--nx-border-width-thin) solid var(--nx-color-accent-border);
+  border-radius: var(--nx-radius-sm);
+  background: var(--nx-color-accent-subtle);
+  color: var(--nx-color-accent-fg);
+  font-size: var(--nx-font-size-xs);
+  font-weight: var(--nx-font-weight-medium);
+}
+
+.more {
+  padding-inline-end: var(--nx-space-2);
+  border-color: var(--nx-color-border);
+  background: var(--nx-color-bg-muted);
+  color: var(--nx-color-fg-muted);
+}
+
+.chipLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipRemove,
+.iconButton {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nx-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chipRemove {
+  inline-size: var(--nx-space-5);
+  block-size: var(--nx-space-5);
+  font-size: var(--nx-size-icon-sm);
+}
+
+.chipRemove:hover {
+  background: var(--nx-color-accent-muted);
+}
+
+.iconButton {
+  inline-size: var(--nx-size-control-xs);
+  block-size: var(--nx-size-control-xs);
+  border-radius: var(--nx-radius-sm);
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-size-icon-md);
+}
+
+.iconButton:hover {
+  background: var(--nx-color-surface-hover);
+  color: var(--nx-color-fg);
+}
+
+.chevron {
+  flex: none;
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-size-icon-md);
+  transition: transform var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.chevron[data-open] {
+  transform: rotate(180deg);
+}
+
+.limit {
+  margin: 0;
+  padding: var(--nx-space-1-5) var(--nx-space-2-5);
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-xs);
+}
+
+@media (forced-colors: active) {
+  .chip {
+    border-color: CanvasText;
+  }
+}

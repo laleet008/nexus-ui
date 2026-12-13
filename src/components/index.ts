@@ -29,3 +29,12 @@ export * from './FileUpload';
 export * from './PinInput';
 // Feedback
 export * from './Spinner';
+// Selection and dates
+export * from './Select';
+export * from './Combobox';
+export * from './MultiSelect';
+export * from './Calendar';
+export * from './DatePicker';
+export * from './DateRangePicker';
+export * from './TimePicker';
+export * from './ColorPicker';
