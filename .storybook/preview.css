@@ -1,0 +1,6 @@
+/* Storybook canvas follows the active theme */
+.sb-show-main,
+.docs-story {
+  background-color: var(--nx-color-bg);
+  color: var(--nx-color-fg);
+}

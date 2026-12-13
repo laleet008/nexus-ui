@@ -1,0 +1,213 @@
+/*
+ * Primitive tokens: raw scales. Components never use these directly;
+ * they consume the semantic tokens in semantic.css.
+ */
+:root {
+  /* Ink: cool neutral */
+  --nx-ink-50: #f7f8fa;
+  --nx-ink-100: #eef0f4;
+  --nx-ink-200: #dfe3ea;
+  --nx-ink-300: #c5ccd8;
+  --nx-ink-400: #98a2b3;
+  --nx-ink-500: #6b7588;
+  --nx-ink-600: #4f586a;
+  --nx-ink-700: #3a4253;
+  --nx-ink-800: #262c38;
+  --nx-ink-900: #171b24;
+  --nx-ink-950: #0d1017;
+
+  /* Iris: brand violet-indigo */
+  --nx-iris-50: #f2f1ff;
+  --nx-iris-100: #e6e4ff;
+  --nx-iris-200: #cfcbff;
+  --nx-iris-300: #aea6ff;
+  --nx-iris-400: #8b7dfb;
+  --nx-iris-500: #6d5bf3;
+  --nx-iris-600: #5a43e6;
+  --nx-iris-700: #4b34c9;
+  --nx-iris-800: #3e2ca3;
+  --nx-iris-900: #342881;
+  --nx-iris-950: #1f174f;
+
+  /* Jade: success */
+  --nx-jade-50: #ecfdf5;
+  --nx-jade-100: #d1fae5;
+  --nx-jade-200: #a7f0cf;
+  --nx-jade-300: #6ee0b0;
+  --nx-jade-400: #34c78d;
+  --nx-jade-500: #14a872;
+  --nx-jade-600: #0b875c;
+  --nx-jade-700: #0a6c4b;
+  --nx-jade-800: #0b553d;
+  --nx-jade-900: #0a4633;
+  --nx-jade-950: #04271d;
+
+  /* Amber: warning */
+  --nx-amber-50: #fffaeb;
+  --nx-amber-100: #fff0c6;
+  --nx-amber-200: #ffe088;
+  --nx-amber-300: #ffca4a;
+  --nx-amber-400: #ffb320;
+  --nx-amber-500: #f59206;
+  --nx-amber-600: #d96d02;
+  --nx-amber-700: #b44c06;
+  --nx-amber-800: #923b0c;
+  --nx-amber-900: #78310d;
+  --nx-amber-950: #451802;
+
+  /* Ruby: danger */
+  --nx-ruby-50: #fff1f2;
+  --nx-ruby-100: #ffe0e3;
+  --nx-ruby-200: #ffc6cc;
+  --nx-ruby-300: #ff9ea8;
+  --nx-ruby-400: #fd6878;
+  --nx-ruby-500: #f43b52;
+  --nx-ruby-600: #e01a3a;
+  --nx-ruby-700: #bd1130;
+  --nx-ruby-800: #9e112e;
+  --nx-ruby-900: #87122e;
+  --nx-ruby-950: #4b0414;
+
+  /* Sky: info */
+  --nx-sky-50: #effaff;
+  --nx-sky-100: #def3ff;
+  --nx-sky-200: #b6e9ff;
+  --nx-sky-300: #75daff;
+  --nx-sky-400: #2cc8ff;
+  --nx-sky-500: #00aef0;
+  --nx-sky-600: #008acd;
+  --nx-sky-700: #006ea6;
+  --nx-sky-800: #045d89;
+  --nx-sky-900: #0a4d71;
+  --nx-sky-950: #07314b;
+
+  --nx-white: #ffffff;
+  --nx-black: #000000;
+
+  /* Spacing scale (4px base) */
+  --nx-space-0: 0;
+  --nx-space-0-5: 0.125rem;
+  --nx-space-1: 0.25rem;
+  --nx-space-1-5: 0.375rem;
+  --nx-space-2: 0.5rem;
+  --nx-space-2-5: 0.625rem;
+  --nx-space-3: 0.75rem;
+  --nx-space-4: 1rem;
+  --nx-space-5: 1.25rem;
+  --nx-space-6: 1.5rem;
+  --nx-space-8: 2rem;
+  --nx-space-10: 2.5rem;
+  --nx-space-12: 3rem;
+  --nx-space-16: 4rem;
+  --nx-space-20: 5rem;
+  --nx-space-24: 6rem;
+
+  /* Typography */
+  --nx-font-sans:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --nx-font-mono:
+    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --nx-font-size-2xs: 0.6875rem;
+  --nx-font-size-xs: 0.75rem;
+  --nx-font-size-sm: 0.875rem;
+  --nx-font-size-md: 1rem;
+  --nx-font-size-lg: 1.125rem;
+  --nx-font-size-xl: 1.25rem;
+  --nx-font-size-2xl: 1.5rem;
+  --nx-font-size-3xl: 1.875rem;
+  --nx-font-size-4xl: 2.25rem;
+  --nx-font-size-5xl: 3rem;
+  --nx-font-weight-regular: 400;
+  --nx-font-weight-medium: 500;
+  --nx-font-weight-semibold: 600;
+  --nx-font-weight-bold: 700;
+  --nx-line-height-none: 1;
+  --nx-line-height-tight: 1.2;
+  --nx-line-height-snug: 1.35;
+  --nx-line-height-normal: 1.5;
+  --nx-line-height-relaxed: 1.7;
+  --nx-letter-spacing-tight: -0.02em;
+  --nx-letter-spacing-normal: 0;
+  --nx-letter-spacing-wide: 0.06em;
+
+  /* Radius */
+  --nx-radius-none: 0;
+  --nx-radius-xs: 2px;
+  --nx-radius-sm: 4px;
+  --nx-radius-md: 6px;
+  --nx-radius-lg: 10px;
+  --nx-radius-xl: 14px;
+  --nx-radius-2xl: 20px;
+  --nx-radius-full: 9999px;
+
+  /* Borders */
+  --nx-border-width-thin: 1px;
+  --nx-border-width-thick: 2px;
+  --nx-border-width-heavy: 3px;
+
+  /* Sizes */
+  --nx-size-2xs: 1rem;
+  --nx-size-xs: 1.5rem;
+  --nx-size-sm: 2rem;
+  --nx-size-md: 2.5rem;
+  --nx-size-lg: 3rem;
+  --nx-size-xl: 4rem;
+  --nx-size-2xl: 6rem;
+  --nx-size-icon-sm: 0.875rem;
+  --nx-size-icon-md: 1rem;
+  --nx-size-icon-lg: 1.25rem;
+  --nx-size-container-sm: 40rem;
+  --nx-size-container-md: 48rem;
+  --nx-size-container-lg: 64rem;
+  --nx-size-container-xl: 80rem;
+  --nx-size-container-2xl: 96rem;
+
+  /* Z-index scale */
+  --nx-z-base: 0;
+  --nx-z-raised: 1;
+  --nx-z-dropdown: 1000;
+  --nx-z-sticky: 1100;
+  --nx-z-banner: 1200;
+  --nx-z-overlay: 1300;
+  --nx-z-modal: 1400;
+  --nx-z-popover: 1500;
+  --nx-z-toast: 1600;
+  --nx-z-tooltip: 1700;
+
+  /* Motion */
+  --nx-duration-instant: 50ms;
+  --nx-duration-fast: 120ms;
+  --nx-duration-normal: 200ms;
+  --nx-duration-slow: 320ms;
+  --nx-duration-slower: 480ms;
+  --nx-duration-spin: 800ms;
+  --nx-duration-shimmer: 1600ms;
+  --nx-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --nx-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --nx-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --nx-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+  --nx-ease-linear: linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    --nx-duration-instant: 0.01ms;
+    --nx-duration-fast: 0.01ms;
+    --nx-duration-normal: 0.01ms;
+    --nx-duration-slow: 0.01ms;
+    --nx-duration-slower: 0.01ms;
+    --nx-duration-spin: 2400ms;
+    --nx-duration-shimmer: 0.01ms;
+  }
+}
+
+:root[data-motion='reduce'] {
+  --nx-duration-instant: 0.01ms;
+  --nx-duration-fast: 0.01ms;
+  --nx-duration-normal: 0.01ms;
+  --nx-duration-slow: 0.01ms;
+  --nx-duration-slower: 0.01ms;
+  --nx-duration-spin: 2400ms;
+  --nx-duration-shimmer: 0.01ms;
+}

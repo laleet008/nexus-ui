@@ -1,0 +1,129 @@
+/*
+ * Semantic tokens: what components consume.
+ * Colours use light-dark() so each token is declared once for both schemes.
+ * The scheme follows the OS unless [data-theme] forces one.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --nx-color-bg: light-dark(var(--nx-white), var(--nx-ink-950));
+  --nx-color-bg-subtle: light-dark(var(--nx-ink-50), var(--nx-ink-900));
+  --nx-color-bg-muted: light-dark(var(--nx-ink-100), var(--nx-ink-800));
+  --nx-color-bg-emphasis: light-dark(var(--nx-ink-800), var(--nx-ink-100));
+  --nx-color-surface: light-dark(var(--nx-white), var(--nx-ink-900));
+  --nx-color-surface-raised: light-dark(var(--nx-white), var(--nx-ink-800));
+  --nx-color-surface-sunken: light-dark(var(--nx-ink-50), var(--nx-ink-950));
+  --nx-color-surface-hover: light-dark(var(--nx-ink-100), var(--nx-ink-800));
+  --nx-color-surface-pressed: light-dark(var(--nx-ink-200), var(--nx-ink-700));
+  --nx-color-surface-selected: light-dark(var(--nx-iris-50), var(--nx-iris-950));
+  --nx-color-backdrop: light-dark(rgb(13 16 23 / 0.45), rgb(0 0 0 / 0.65));
+  --nx-color-skeleton: light-dark(var(--nx-ink-100), var(--nx-ink-800));
+  --nx-color-skeleton-shine: light-dark(var(--nx-ink-50), var(--nx-ink-700));
+
+  /* Text */
+  --nx-color-fg: light-dark(var(--nx-ink-900), var(--nx-ink-50));
+  --nx-color-fg-muted: light-dark(var(--nx-ink-600), var(--nx-ink-300));
+  --nx-color-fg-subtle: light-dark(var(--nx-ink-500), var(--nx-ink-400));
+  --nx-color-fg-disabled: light-dark(var(--nx-ink-400), var(--nx-ink-600));
+  --nx-color-fg-inverse: light-dark(var(--nx-white), var(--nx-ink-950));
+  --nx-color-fg-link: light-dark(var(--nx-iris-700), var(--nx-iris-300));
+  --nx-color-fg-link-hover: light-dark(var(--nx-iris-900), var(--nx-iris-200));
+
+  /* Borders */
+  --nx-color-border: light-dark(var(--nx-ink-200), var(--nx-ink-700));
+  --nx-color-border-subtle: light-dark(var(--nx-ink-100), var(--nx-ink-800));
+  --nx-color-border-strong: light-dark(var(--nx-ink-300), var(--nx-ink-600));
+  /* Meets 3:1 non-text contrast against bg and surface (WCAG 1.4.11) */
+  --nx-color-border-control: light-dark(var(--nx-ink-500), var(--nx-ink-500));
+  --nx-color-border-control-hover: light-dark(var(--nx-ink-700), var(--nx-ink-300));
+
+  /* Accent (brand) */
+  --nx-color-accent: light-dark(var(--nx-iris-600), var(--nx-iris-400));
+  --nx-color-accent-hover: light-dark(var(--nx-iris-700), var(--nx-iris-300));
+  --nx-color-accent-active: light-dark(var(--nx-iris-800), var(--nx-iris-200));
+  --nx-color-accent-subtle: light-dark(var(--nx-iris-50), var(--nx-iris-950));
+  --nx-color-accent-muted: light-dark(var(--nx-iris-100), var(--nx-iris-900));
+  --nx-color-accent-border: light-dark(var(--nx-iris-300), var(--nx-iris-700));
+  --nx-color-accent-fg: light-dark(var(--nx-iris-700), var(--nx-iris-300));
+  --nx-color-on-accent: light-dark(var(--nx-white), var(--nx-iris-950));
+
+  /* Neutral (secondary actions, badges) */
+  --nx-color-neutral: light-dark(var(--nx-ink-700), var(--nx-ink-200));
+  --nx-color-neutral-hover: light-dark(var(--nx-ink-800), var(--nx-ink-100));
+  --nx-color-neutral-subtle: light-dark(var(--nx-ink-100), var(--nx-ink-800));
+  --nx-color-neutral-border: light-dark(var(--nx-ink-300), var(--nx-ink-600));
+  --nx-color-neutral-fg: light-dark(var(--nx-ink-700), var(--nx-ink-200));
+  --nx-color-on-neutral: light-dark(var(--nx-white), var(--nx-ink-950));
+
+  /* Success */
+  --nx-color-success: light-dark(var(--nx-jade-700), var(--nx-jade-400));
+  --nx-color-success-hover: light-dark(var(--nx-jade-800), var(--nx-jade-300));
+  --nx-color-success-subtle: light-dark(var(--nx-jade-50), var(--nx-jade-950));
+  --nx-color-success-border: light-dark(var(--nx-jade-300), var(--nx-jade-800));
+  --nx-color-success-fg: light-dark(var(--nx-jade-700), var(--nx-jade-300));
+  --nx-color-on-success: light-dark(var(--nx-white), var(--nx-jade-950));
+
+  /* Warning */
+  --nx-color-warning: light-dark(var(--nx-amber-400), var(--nx-amber-400));
+  --nx-color-warning-hover: light-dark(var(--nx-amber-500), var(--nx-amber-300));
+  --nx-color-warning-subtle: light-dark(var(--nx-amber-50), var(--nx-amber-950));
+  --nx-color-warning-border: light-dark(var(--nx-amber-300), var(--nx-amber-800));
+  --nx-color-warning-fg: light-dark(var(--nx-amber-800), var(--nx-amber-300));
+  --nx-color-on-warning: light-dark(var(--nx-ink-950), var(--nx-ink-950));
+
+  /* Danger */
+  --nx-color-danger: light-dark(var(--nx-ruby-600), var(--nx-ruby-400));
+  --nx-color-danger-hover: light-dark(var(--nx-ruby-700), var(--nx-ruby-300));
+  --nx-color-danger-subtle: light-dark(var(--nx-ruby-50), var(--nx-ruby-950));
+  --nx-color-danger-border: light-dark(var(--nx-ruby-300), var(--nx-ruby-800));
+  --nx-color-danger-fg: light-dark(var(--nx-ruby-700), var(--nx-ruby-300));
+  --nx-color-on-danger: light-dark(var(--nx-white), var(--nx-ruby-950));
+
+  /* Info */
+  --nx-color-info: light-dark(var(--nx-sky-700), var(--nx-sky-400));
+  --nx-color-info-hover: light-dark(var(--nx-sky-800), var(--nx-sky-300));
+  --nx-color-info-subtle: light-dark(var(--nx-sky-50), var(--nx-sky-950));
+  --nx-color-info-border: light-dark(var(--nx-sky-300), var(--nx-sky-800));
+  --nx-color-info-fg: light-dark(var(--nx-sky-800), var(--nx-sky-300));
+  --nx-color-on-info: light-dark(var(--nx-white), var(--nx-sky-950));
+
+  /* Focus */
+  --nx-color-focus-ring: light-dark(var(--nx-iris-600), var(--nx-iris-300));
+  --nx-focus-ring-width: var(--nx-border-width-thick);
+  --nx-focus-ring-offset: var(--nx-border-width-thick);
+
+  /* Shadows */
+  --nx-color-shadow-soft: light-dark(rgb(13 16 23 / 0.06), rgb(0 0 0 / 0.35));
+  --nx-color-shadow-strong: light-dark(rgb(13 16 23 / 0.14), rgb(0 0 0 / 0.6));
+  --nx-shadow-none: none;
+  --nx-shadow-xs: 0 1px 1px var(--nx-color-shadow-soft);
+  --nx-shadow-sm: 0 1px 2px var(--nx-color-shadow-soft), 0 1px 3px var(--nx-color-shadow-soft);
+  --nx-shadow-md: 0 2px 4px var(--nx-color-shadow-soft), 0 4px 12px var(--nx-color-shadow-strong);
+  --nx-shadow-lg: 0 4px 8px var(--nx-color-shadow-soft), 0 12px 28px var(--nx-color-shadow-strong);
+  --nx-shadow-xl: 0 8px 16px var(--nx-color-shadow-soft), 0 24px 56px var(--nx-color-shadow-strong);
+  --nx-shadow-inset: inset 0 1px 2px var(--nx-color-shadow-soft);
+
+  /* Component-level semantic aliases */
+  --nx-radius-control: var(--nx-radius-md);
+  --nx-radius-surface: var(--nx-radius-lg);
+  --nx-radius-overlay: var(--nx-radius-xl);
+  --nx-size-control-xs: var(--nx-size-xs);
+  --nx-size-control-sm: var(--nx-size-sm);
+  --nx-size-control-md: var(--nx-size-md);
+  --nx-size-control-lg: var(--nx-size-lg);
+  --nx-shadow-control: var(--nx-shadow-xs);
+  --nx-shadow-surface: var(--nx-shadow-sm);
+  --nx-shadow-popover: var(--nx-shadow-lg);
+  --nx-shadow-modal: var(--nx-shadow-xl);
+}
+
+:root[data-theme='light'],
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  color-scheme: dark;
+}

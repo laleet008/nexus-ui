@@ -1,0 +1,36 @@
+/*
+ * Minimal base styles. Applied to the document so text and surfaces
+ * follow the active theme. Component styles never depend on these.
+ */
+:root {
+  font-family: var(--nx-font-sans);
+  font-size: 100%;
+  line-height: var(--nx-line-height-normal);
+  color: var(--nx-color-fg);
+  background-color: var(--nx-color-bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  background-color: var(--nx-color-accent-muted);
+  color: var(--nx-color-fg);
+}
+
+:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

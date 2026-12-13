@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Nexus UI
+
+An accessible React component library. Every component supports keyboard use, screen
+readers, light and dark themes, reduced motion, forced colours and right-to-left layouts.
+
+## Getting started
+
+```tsx
+import { Button } from 'nexus-ui';
+import 'nexus-ui/styles.css';
+
+export function App() {
+  return <Button variant="primary">Save</Button>;
+}
+```
+
+## Using this Storybook
+
+- **Theme** toolbar: light, dark or follow the OS.
+- **Direction** toolbar: switch to right-to-left to check mirrored layouts.
+- **Motion** toolbar: preview reduced motion.
+- **Accessibility** panel: axe results for the current story.
+
+Each component's Docs page contains usage guidance, a keyboard table, accessibility
+notes and a props table.
