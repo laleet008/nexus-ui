@@ -1,0 +1,216 @@
+.stepper {
+  --nx-step-indicator: var(--nx-size-control-sm);
+  --nx-step-font-size: var(--nx-font-size-sm);
+  --nx-step-connector: var(--nx-border-width-thick);
+  container-type: inline-size;
+  display: flex;
+  gap: var(--nx-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepper[data-size='sm'] {
+  --nx-step-indicator: var(--nx-size-control-xs);
+  --nx-step-font-size: var(--nx-font-size-xs);
+}
+
+.stepper[data-orientation='vertical'] {
+  container-type: normal;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--nx-space-3);
+  min-inline-size: 0;
+}
+
+.step:last-child {
+  flex: none;
+}
+
+.stepper[data-orientation='vertical'] .step {
+  align-items: stretch;
+  padding-block-end: var(--nx-space-6);
+}
+
+.stepper[data-orientation='vertical'] .step:last-child {
+  padding-block-end: 0;
+}
+
+.content {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--nx-space-2-5);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--nx-space-1);
+  margin: calc(-1 * var(--nx-space-1));
+  border: none;
+  border-radius: var(--nx-radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--nx-step-font-size);
+  text-align: start;
+}
+
+.stepper[data-orientation='vertical'] .content {
+  align-items: flex-start;
+}
+
+button.content {
+  cursor: pointer;
+}
+
+button.content:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+button.content:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: 0;
+}
+
+.indicator {
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--nx-step-indicator);
+  block-size: var(--nx-step-indicator);
+  border: var(--nx-border-width-thick) solid var(--nx-color-border-strong);
+  border-radius: var(--nx-radius-full);
+  background: var(--nx-color-surface);
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--nx-font-weight-semibold);
+  transition:
+    background-color var(--nx-duration-normal) var(--nx-ease-standard),
+    border-color var(--nx-duration-normal) var(--nx-ease-standard);
+}
+
+.indicator svg {
+  font-size: var(--nx-size-icon-sm);
+}
+
+.step[data-status='current'] .indicator {
+  border-color: var(--nx-color-accent);
+  color: var(--nx-color-accent-fg);
+  box-shadow: 0 0 0 var(--nx-focus-ring-width) var(--nx-color-accent-subtle);
+}
+
+.step[data-status='complete'] .indicator {
+  border-color: var(--nx-color-accent);
+  background: var(--nx-color-accent);
+  color: var(--nx-color-on-accent);
+}
+
+.step[data-status='error'] .indicator {
+  border-color: var(--nx-color-danger);
+  background: var(--nx-color-danger);
+  color: var(--nx-color-on-accent);
+}
+
+.text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.title {
+  overflow: hidden;
+  color: var(--nx-color-fg-muted);
+  font-weight: var(--nx-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stepper[data-orientation='vertical'] .title {
+  white-space: normal;
+}
+
+.step[data-status='current'] .title,
+.step[data-status='complete'] .title {
+  color: var(--nx-color-fg);
+}
+
+.step[data-status='current'] .title {
+  font-weight: var(--nx-font-weight-semibold);
+}
+
+.step[data-status='error'] .title {
+  color: var(--nx-color-danger-fg);
+}
+
+.optional,
+.description {
+  color: var(--nx-color-fg-subtle);
+  font-size: var(--nx-font-size-xs);
+}
+
+.connector {
+  flex: 1;
+  min-inline-size: var(--nx-space-4);
+  block-size: var(--nx-step-connector);
+  border-radius: var(--nx-radius-full);
+  background: var(--nx-color-border);
+}
+
+.step[data-status='complete'] .connector {
+  background: var(--nx-color-accent);
+}
+
+.stepper[data-orientation='vertical'] .connector {
+  position: absolute;
+  inset-block: calc(var(--nx-step-indicator) + var(--nx-space-1)) var(--nx-space-1);
+  inset-inline-start: calc(var(--nx-step-indicator) / 2 - var(--nx-step-connector) / 2);
+  min-inline-size: 0;
+  inline-size: var(--nx-step-connector);
+  block-size: auto;
+}
+
+/* In narrow containers, only the current step keeps its text. */
+@container (max-width: 36rem) {
+  .stepper[data-orientation='horizontal'] .step:not([aria-current]) .text {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    white-space: nowrap;
+  }
+  .stepper[data-orientation='horizontal'] .description {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .step[data-status='current'] .indicator,
+  .step[data-status='complete'] .indicator {
+    forced-color-adjust: none;
+    border-color: Highlight;
+  }
+  .step[data-status='complete'] .indicator {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .step[data-status='current'] .indicator {
+    background: Canvas;
+    color: Highlight;
+  }
+  .step[data-status='error'] .indicator {
+    border-style: dashed;
+  }
+  .connector,
+  .step[data-status='complete'] .connector {
+    background: CanvasText;
+  }
+}

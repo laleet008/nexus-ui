@@ -155,6 +155,23 @@ describe('Tooltip', () => {
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 
+  it('leaves the trigger name alone while a label tooltip is disabled', () => {
+    const { rerender } = render(
+      <Tooltip content="Inbox" type="label" disabled>
+        <a href="#inbox">Inbox (4 unread)</a>
+      </Tooltip>,
+    );
+    const link = screen.getByRole('link');
+    expect(link).toHaveAccessibleName('Inbox (4 unread)');
+    expect(link).not.toHaveAttribute('aria-labelledby');
+    rerender(
+      <Tooltip content="Inbox" type="label">
+        <a href="#inbox">Inbox (4 unread)</a>
+      </Tooltip>,
+    );
+    expect(screen.getByRole('link')).toHaveAccessibleName('Inbox');
+  });
+
   it('has no axe violations while visible', async () => {
     const user = setup();
     const { baseElement } = render(

@@ -1,0 +1,176 @@
+.accordion {
+  --nx-accordion-padding-block: var(--nx-space-3);
+  --nx-accordion-padding-inline: var(--nx-space-4);
+  --nx-accordion-font-size: var(--nx-font-size-md);
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.accordion[data-size='sm'] {
+  --nx-accordion-padding-block: var(--nx-space-2-5);
+  --nx-accordion-padding-inline: var(--nx-space-3);
+  --nx-accordion-font-size: var(--nx-font-size-sm);
+}
+
+.accordion[data-size='lg'] {
+  --nx-accordion-padding-block: var(--nx-space-4);
+  --nx-accordion-padding-inline: var(--nx-space-5);
+  --nx-accordion-font-size: var(--nx-font-size-lg);
+}
+
+.accordion[data-variant='bordered'] {
+  overflow: hidden;
+  border: var(--nx-border-width-thin) solid var(--nx-color-border);
+  border-radius: var(--nx-radius-surface);
+  background: var(--nx-color-surface);
+}
+
+.accordion[data-variant='separated'] {
+  gap: var(--nx-space-2);
+}
+
+.accordion[data-variant='plain'] {
+  --nx-accordion-padding-inline: 0;
+}
+
+.item {
+  min-inline-size: 0;
+}
+
+.accordion[data-variant='bordered'] > .item + .item,
+.accordion[data-variant='plain'] > .item + .item {
+  border-block-start: var(--nx-border-width-thin) solid var(--nx-color-border);
+}
+
+.accordion[data-variant='separated'] > .item {
+  overflow: hidden;
+  border: var(--nx-border-width-thin) solid var(--nx-color-border);
+  border-radius: var(--nx-radius-surface);
+  background: var(--nx-color-surface);
+  transition: box-shadow var(--nx-duration-normal) var(--nx-ease-standard);
+}
+
+.accordion[data-variant='separated'] > .item[data-state='open'] {
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--nx-space-3);
+  inline-size: 100%;
+  padding-block: var(--nx-accordion-padding-block);
+  padding-inline: var(--nx-accordion-padding-inline);
+  margin: 0;
+  border: none;
+  background: none;
+  color: var(--nx-color-fg);
+  font: inherit;
+  font-size: var(--nx-accordion-font-size);
+  font-weight: var(--nx-font-weight-semibold);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.trigger:hover:not([aria-disabled='true']) {
+  background: var(--nx-color-surface-hover);
+}
+
+.accordion[data-variant='plain'] .trigger:hover:not([aria-disabled='true']) {
+  background: none;
+  color: var(--nx-color-accent-fg);
+}
+
+.trigger:focus-visible {
+  position: relative;
+  z-index: var(--nx-z-raised);
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: calc(-1 * var(--nx-focus-ring-width));
+}
+
+.trigger[aria-disabled='true']:not([data-locked]) {
+  color: var(--nx-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.trigger[data-locked] {
+  cursor: default;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-size-icon-md);
+}
+
+.titles {
+  display: grid;
+  flex: 1;
+  gap: var(--nx-space-0-5);
+  min-inline-size: 0;
+}
+
+.description {
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-sm);
+  font-weight: var(--nx-font-weight-regular);
+}
+
+.meta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.chevron {
+  flex: none;
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-size-icon-md);
+  transition: transform var(--nx-duration-normal) var(--nx-ease-emphasized);
+}
+
+.item[data-state='open'] .chevron {
+  transform: rotate(180deg);
+}
+
+.trigger[data-locked] .chevron {
+  opacity: 0.4;
+}
+
+.content[data-state='open'] {
+  animation: nx-accordion-open var(--nx-duration-normal) var(--nx-ease-enter);
+}
+
+.inner {
+  padding-block: 0 var(--nx-accordion-padding-block);
+  padding-inline: var(--nx-accordion-padding-inline);
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-sm);
+  line-height: var(--nx-line-height-relaxed);
+}
+
+@keyframes nx-accordion-open {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--nx-space-1)));
+  }
+}
+
+@media (forced-colors: active) {
+  .trigger[aria-disabled='true']:not([data-locked]) {
+    color: GrayText;
+  }
+  .accordion[data-variant='separated'] > .item[data-state='open'] {
+    outline: var(--nx-border-width-thin) solid CanvasText;
+  }
+}

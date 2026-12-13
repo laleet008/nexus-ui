@@ -68,14 +68,14 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Navigation
 
-- [ ] Tabs
-- [ ] Accordion
-- [ ] Breadcrumbs
-- [ ] Pagination
-- [ ] Stepper
-- [ ] Navbar
-- [ ] Sidebar
-- [ ] TreeView
+- [x] Tabs
+- [x] Accordion
+- [x] Breadcrumbs
+- [x] Pagination
+- [x] Stepper
+- [x] Navbar
+- [x] Sidebar
+- [x] TreeView
 
 ## Feedback
 
@@ -129,4 +129,10 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
   portalled menus copy the anchor's `dir`. CommandPalette has its own fuzzy matcher
   (`CommandPalette/fuzzy.ts`). 515 tests; coverage 98.4% statements / 94% branches; `count:loc`
   25,577.
-- Next: Navigation (Tabs first; reuse useRovingFocus).
+- Navigation: 8 components. Accordion uses `hidden="until-found"` for find-in-page; Pagination has
+  a pure `getPaginationItems`; Navbar/NavbarDropdown and Sidebar groups are disclosure patterns
+  (not menus); TreeView is data-driven (`treeUtils.ts`) with lazy loading. A disabled `type="label"`
+  Tooltip no longer renames its trigger (Sidebar relies on this). 612 tests; coverage 98.5% /
+  94.3%; `count:loc` 31,562.
+- TODO when Badge/Avatar exist: use them in Tabs, Sidebar and Accordion stories.
+- Next: Feedback (Alert, Toast, Progress, Skeleton, EmptyState, Banner).

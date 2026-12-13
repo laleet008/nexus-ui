@@ -1,0 +1,252 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.tabs[data-orientation='vertical'] {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.list {
+  --nx-tab-height: var(--nx-size-control-md);
+  --nx-tab-padding: var(--nx-space-3);
+  --nx-tab-font-size: var(--nx-font-size-sm);
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: var(--nx-space-1);
+  min-inline-size: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.list[data-size='sm'] {
+  --nx-tab-height: var(--nx-size-control-sm);
+  --nx-tab-padding: var(--nx-space-2-5);
+  --nx-tab-font-size: var(--nx-font-size-xs);
+}
+
+.list[data-size='lg'] {
+  --nx-tab-height: var(--nx-size-control-lg);
+  --nx-tab-padding: var(--nx-space-4);
+  --nx-tab-font-size: var(--nx-font-size-md);
+}
+
+.list[data-orientation='vertical'] {
+  flex-direction: column;
+  overflow: visible;
+}
+
+.list[data-variant='line'][data-orientation='horizontal'] {
+  gap: var(--nx-space-4);
+  border-block-end: var(--nx-border-width-thin) solid var(--nx-color-border);
+}
+
+.list[data-variant='line'][data-orientation='vertical'] {
+  gap: 0;
+  border-inline-end: var(--nx-border-width-thin) solid var(--nx-color-border);
+}
+
+.list[data-variant='enclosed'] {
+  gap: 0;
+  border-block-end: var(--nx-border-width-thin) solid var(--nx-color-border);
+}
+
+.list[data-variant='pills'] {
+  padding: var(--nx-space-1);
+  border-radius: var(--nx-radius-control);
+  background: var(--nx-color-surface-sunken);
+}
+
+.list[data-variant='pills'][data-orientation='horizontal'] {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.list[data-fitted] {
+  inline-size: auto;
+}
+
+.list[data-fitted] .tab {
+  flex: 1;
+}
+
+.tab {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nx-space-2);
+  min-block-size: var(--nx-tab-height);
+  padding-inline: var(--nx-tab-padding);
+  margin: 0;
+  border: none;
+  background: none;
+  color: var(--nx-color-fg-muted);
+  font: inherit;
+  font-size: var(--nx-tab-font-size);
+  font-weight: var(--nx-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--nx-duration-fast) var(--nx-ease-standard),
+    background-color var(--nx-duration-fast) var(--nx-ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab:hover:not([aria-disabled='true']) {
+  color: var(--nx-color-fg);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--nx-color-fg);
+  font-weight: var(--nx-font-weight-semibold);
+}
+
+.tab[aria-disabled='true'] {
+  color: var(--nx-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.tab:focus-visible {
+  z-index: var(--nx-z-raised);
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: calc(-1 * var(--nx-focus-ring-width));
+  border-radius: var(--nx-radius-sm);
+}
+
+/* Line: an accent bar on the list edge under the selected tab. */
+.list[data-variant='line'] .tab {
+  padding-inline: var(--nx-space-1);
+}
+
+.list[data-variant='line'][data-orientation='vertical'] .tab {
+  justify-content: flex-start;
+  padding-inline: var(--nx-tab-padding);
+}
+
+.list[data-variant='line'] .tab::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(-1 * var(--nx-border-width-thin));
+  block-size: var(--nx-border-width-heavy);
+  border-radius: var(--nx-radius-full);
+  background: transparent;
+  content: '';
+  transition: background-color var(--nx-duration-normal) var(--nx-ease-standard);
+}
+
+.list[data-variant='line'][data-orientation='vertical'] .tab::after {
+  inset-block: var(--nx-space-1);
+  inset-inline: auto calc(-1 * var(--nx-border-width-thin));
+  block-size: auto;
+  inline-size: var(--nx-border-width-heavy);
+}
+
+.list[data-variant='line'] .tab:hover:not([aria-disabled='true'])::after {
+  background: var(--nx-color-border-strong);
+}
+
+.list[data-variant='line'] .tab[aria-selected='true']::after {
+  background: var(--nx-color-accent);
+}
+
+/* Enclosed: folder tabs joined to the panel below. */
+.list[data-variant='enclosed'] .tab {
+  margin-block-end: calc(-1 * var(--nx-border-width-thin));
+  border: var(--nx-border-width-thin) solid transparent;
+  border-start-start-radius: var(--nx-radius-md);
+  border-start-end-radius: var(--nx-radius-md);
+}
+
+.list[data-variant='enclosed'] .tab[aria-selected='true'] {
+  border-color: var(--nx-color-border);
+  border-block-end-color: var(--nx-color-surface);
+  background: var(--nx-color-surface);
+}
+
+.list[data-variant='enclosed'][data-orientation='vertical'] .tab {
+  justify-content: flex-start;
+  margin-block-end: 0;
+  margin-inline-end: calc(-1 * var(--nx-border-width-thin));
+  border-radius: 0;
+  border-start-start-radius: var(--nx-radius-md);
+  border-end-start-radius: var(--nx-radius-md);
+}
+
+.list[data-variant='enclosed'][data-orientation='vertical'] {
+  border-block-end: none;
+  border-inline-end: var(--nx-border-width-thin) solid var(--nx-color-border);
+}
+
+.list[data-variant='enclosed'][data-orientation='vertical'] .tab[aria-selected='true'] {
+  border-block-end-color: var(--nx-color-border);
+  border-inline-end-color: var(--nx-color-surface);
+}
+
+/* Pills: a raised chip on a sunken track. */
+.list[data-variant='pills'] .tab {
+  border-radius: calc(var(--nx-radius-control) - var(--nx-space-0-5));
+}
+
+.list[data-variant='pills'][data-orientation='vertical'] .tab {
+  justify-content: flex-start;
+}
+
+.list[data-variant='pills'] .tab[aria-selected='true'] {
+  background: var(--nx-color-surface-raised);
+  box-shadow: var(--nx-shadow-control);
+}
+
+.icon {
+  display: inline-flex;
+  font-size: var(--nx-size-icon-md);
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: var(--nx-space-4);
+  border-radius: var(--nx-radius-sm);
+}
+
+.panel[data-orientation='vertical'] {
+  padding-block: 0;
+  padding-inline: var(--nx-space-5);
+}
+
+.panel:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.tabs[data-variant='enclosed'] > .panel[data-orientation='horizontal'] {
+  padding: var(--nx-space-4);
+  border: var(--nx-border-width-thin) solid var(--nx-color-border);
+  border-block-start: none;
+  border-end-start-radius: var(--nx-radius-md);
+  border-end-end-radius: var(--nx-radius-md);
+  background: var(--nx-color-surface);
+}
+
+@media (forced-colors: active) {
+  .list[data-variant='line'] .tab[aria-selected='true']::after {
+    background: Highlight;
+  }
+  .list[data-variant='pills'] .tab[aria-selected='true'],
+  .list[data-variant='enclosed'] .tab[aria-selected='true'] {
+    border: var(--nx-border-width-thick) solid Highlight;
+  }
+  .tab[aria-disabled='true'] {
+    color: GrayText;
+  }
+}

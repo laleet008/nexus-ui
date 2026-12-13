@@ -112,8 +112,9 @@ export function Tooltip({
     else timer.current = setTimeout(() => setOpen(false), wait);
   }
 
+  // A disabled tooltip is inert: it neither names nor describes the trigger.
   const relation =
-    type === 'label'
+    type === 'label' && !disabled
       ? { 'aria-labelledby': tooltipId }
       : {
           'aria-describedby':
@@ -151,7 +152,7 @@ export function Tooltip({
     <>
       {trigger}
       {/* A label tooltip must exist while closed so the trigger keeps its name. */}
-      {type === 'label' && !presence.isMounted && (
+      {type === 'label' && !disabled && !presence.isMounted && (
         <span id={tooltipId} hidden>
           {content}
         </span>

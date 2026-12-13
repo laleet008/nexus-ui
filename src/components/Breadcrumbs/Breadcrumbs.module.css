@@ -1,0 +1,108 @@
+.breadcrumbs {
+  --nx-crumb-font-size: var(--nx-font-size-sm);
+  --nx-crumb-gap: var(--nx-space-1-5);
+  min-inline-size: 0;
+  font-size: var(--nx-crumb-font-size);
+}
+
+.breadcrumbs[data-size='sm'] {
+  --nx-crumb-font-size: var(--nx-font-size-xs);
+  --nx-crumb-gap: var(--nx-space-1);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--nx-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-crumb-gap);
+  min-inline-size: 0;
+  margin-inline-end: var(--nx-crumb-gap);
+}
+
+.item:last-child {
+  margin-inline-end: 0;
+}
+
+.separator {
+  display: inline-flex;
+  color: var(--nx-color-fg-subtle);
+  font-size: var(--nx-size-icon-sm);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-space-1);
+  max-inline-size: 16rem;
+  min-inline-size: 0;
+  border-radius: var(--nx-radius-xs);
+  color: var(--nx-color-fg-muted);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+a.link:hover {
+  color: var(--nx-color-fg);
+  text-decoration: underline;
+}
+
+.link:focus-visible,
+.expand:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.link[aria-current='page'] {
+  color: var(--nx-color-fg);
+  font-weight: var(--nx-font-weight-semibold);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--nx-size-icon-sm);
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expand {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--nx-size-control-xs);
+  block-size: var(--nx-size-control-xs);
+  padding: 0 var(--nx-space-1);
+  border: none;
+  border-radius: var(--nx-radius-sm);
+  background: var(--nx-color-surface-sunken);
+  color: var(--nx-color-fg-muted);
+  font: inherit;
+  letter-spacing: var(--nx-letter-spacing-wide);
+  cursor: pointer;
+}
+
+.expand:hover {
+  background: var(--nx-color-surface-hover);
+  color: var(--nx-color-fg);
+}
+
+@media (forced-colors: active) {
+  .link[aria-current='page'] {
+    text-decoration: underline;
+  }
+  .expand {
+    border: var(--nx-border-width-thin) solid ButtonText;
+  }
+}
