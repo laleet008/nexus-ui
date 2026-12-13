@@ -4,28 +4,28 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Phase 1 — Foundation
 
-- [ ] Tooling (Vite, TS, ESLint, Prettier, Vitest, Storybook, Playwright)
-- [ ] Tokens (colour, spacing, type, radius, shadow, z-index, motion)
-- [ ] Shared hooks and primitives
-- [ ] Storybook foundation pages
+- [x] Tooling (Vite, TS, ESLint, Prettier, Vitest, Storybook, Playwright)
+- [x] Tokens (colour, spacing, type, radius, shadow, z-index, motion)
+- [x] Shared hooks and primitives
+- [x] Storybook foundation pages
 
 ## Utilities
 
-- [ ] Typography
-- [ ] Link
-- [ ] Kbd
-- [ ] VisuallyHidden
-- [ ] FormField
+- [x] Typography
+- [x] Link
+- [x] Kbd
+- [x] VisuallyHidden
+- [x] FormField
 
 ## Layout
 
-- [ ] Box
-- [ ] Stack
-- [ ] Grid
-- [ ] Container
-- [ ] Divider
-- [ ] AspectRatio
-- [ ] ScrollArea
+- [x] Box
+- [x] Stack
+- [x] Grid
+- [x] Container
+- [x] Divider
+- [x] AspectRatio
+- [x] ScrollArea
 
 ## Inputs
 

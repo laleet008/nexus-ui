@@ -1,0 +1,98 @@
+.stack {
+  --nx-stack-direction: var(--nx-stack-direction-base, column);
+  --nx-stack-gap: var(--nx-stack-gap-base, var(--nx-space-3));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: var(--nx-stack-direction);
+  gap: var(--nx-stack-gap);
+  min-inline-size: 0;
+}
+
+.stack[data-inline] {
+  display: inline-flex;
+}
+
+.stack[data-wrap] {
+  flex-wrap: wrap;
+}
+
+@media (min-width: 40rem) {
+  .stack {
+    --nx-stack-direction: var(--nx-stack-direction-sm, var(--nx-stack-direction-base, column));
+    --nx-stack-gap: var(--nx-stack-gap-sm, var(--nx-stack-gap-base, var(--nx-space-3)));
+  }
+}
+
+@media (min-width: 48rem) {
+  .stack {
+    --nx-stack-direction: var(
+      --nx-stack-direction-md,
+      var(--nx-stack-direction-sm, var(--nx-stack-direction-base, column))
+    );
+    --nx-stack-gap: var(
+      --nx-stack-gap-md,
+      var(--nx-stack-gap-sm, var(--nx-stack-gap-base, var(--nx-space-3)))
+    );
+  }
+}
+
+@media (min-width: 64rem) {
+  .stack {
+    --nx-stack-direction: var(
+      --nx-stack-direction-lg,
+      var(
+        --nx-stack-direction-md,
+        var(--nx-stack-direction-sm, var(--nx-stack-direction-base, column))
+      )
+    );
+    --nx-stack-gap: var(
+      --nx-stack-gap-lg,
+      var(--nx-stack-gap-md, var(--nx-stack-gap-sm, var(--nx-stack-gap-base, var(--nx-space-3))))
+    );
+  }
+}
+
+@media (min-width: 80rem) {
+  .stack {
+    --nx-stack-direction: var(
+      --nx-stack-direction-xl,
+      var(
+        --nx-stack-direction-lg,
+        var(
+          --nx-stack-direction-md,
+          var(--nx-stack-direction-sm, var(--nx-stack-direction-base, column))
+        )
+      )
+    );
+    --nx-stack-gap: var(
+      --nx-stack-gap-xl,
+      var(
+        --nx-stack-gap-lg,
+        var(--nx-stack-gap-md, var(--nx-stack-gap-sm, var(--nx-stack-gap-base, var(--nx-space-3))))
+      )
+    );
+  }
+}
+
+/* Dividers: a line in the gap between children, on the cross axis of the flow */
+.stack[data-dividers] > * + * {
+  position: relative;
+}
+
+.stack[data-dividers] > * + *::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.stack[data-dividers='horizontal'] > * + *::before {
+  inset-block-start: calc(var(--nx-stack-gap) / -2);
+  inset-inline: 0;
+  border-block-start: var(--nx-border-width-thin) solid var(--nx-color-border);
+}
+
+.stack[data-dividers='vertical'] > * + *::before {
+  inset-block: 0;
+  inset-inline-start: calc(var(--nx-stack-gap) / -2);
+  border-inline-start: var(--nx-border-width-thin) solid var(--nx-color-border);
+}

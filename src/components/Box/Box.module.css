@@ -1,0 +1,10 @@
+.box {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+@media (forced-colors: active) {
+  .box[style*='box-shadow'] {
+    outline: var(--nx-border-width-thin) solid CanvasText;
+  }
+}

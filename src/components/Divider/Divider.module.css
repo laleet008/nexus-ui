@@ -1,0 +1,62 @@
+.divider,
+.labelled {
+  --nx-divider-spacing: var(--nx-space-4);
+}
+
+.divider {
+  --nx-divider-style: solid;
+  flex: none;
+  border: 0;
+}
+
+.divider[data-variant='dashed'],
+.labelled[data-variant='dashed'] {
+  --nx-divider-style: dashed;
+}
+
+.divider[data-orientation='horizontal'] {
+  inline-size: 100%;
+  margin-block: var(--nx-divider-spacing);
+  border-block-start: var(--nx-border-width-thin) var(--nx-divider-style) var(--nx-color-border);
+}
+
+.divider[data-orientation='vertical'] {
+  align-self: stretch;
+  min-block-size: 1em;
+  margin-inline: var(--nx-divider-spacing);
+  border-inline-start: var(--nx-border-width-thin) var(--nx-divider-style) var(--nx-color-border);
+}
+
+.labelled {
+  --nx-divider-style: solid;
+  display: flex;
+  align-items: center;
+  gap: var(--nx-space-3);
+  margin-block: var(--nx-divider-spacing);
+  font-size: var(--nx-font-size-xs);
+  font-weight: var(--nx-font-weight-medium);
+  letter-spacing: var(--nx-letter-spacing-wide);
+  color: var(--nx-color-fg-muted);
+  text-transform: uppercase;
+}
+
+.line {
+  flex: 1 1 0;
+  border-block-start: var(--nx-border-width-thin) var(--nx-divider-style) var(--nx-color-border);
+}
+
+.labelled[data-position='start'] > .line:first-child,
+.labelled[data-position='end'] > .line:last-child {
+  flex: 0 0 var(--nx-space-4);
+}
+
+.label {
+  flex: none;
+}
+
+@media (forced-colors: active) {
+  .divider,
+  .line {
+    border-color: CanvasText;
+  }
+}

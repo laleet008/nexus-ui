@@ -1,0 +1,98 @@
+.grid {
+  --nx-grid-columns: var(--nx-grid-columns-base, minmax(0, 1fr));
+  --nx-grid-gap: var(--nx-grid-gap-base, var(--nx-space-4));
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--nx-grid-columns);
+  gap: var(--nx-grid-gap);
+  min-inline-size: 0;
+}
+
+.grid[data-fluid] {
+  grid-template-columns: repeat(auto-fit, minmax(var(--nx-grid-min, 12rem), 1fr));
+}
+
+.item {
+  --nx-grid-span: var(--nx-grid-span-base, auto);
+  grid-column: var(--nx-grid-span);
+  min-inline-size: 0;
+}
+
+@media (min-width: 40rem) {
+  .grid {
+    --nx-grid-columns: var(--nx-grid-columns-sm, var(--nx-grid-columns-base, minmax(0, 1fr)));
+    --nx-grid-gap: var(--nx-grid-gap-sm, var(--nx-grid-gap-base, var(--nx-space-4)));
+  }
+  .item {
+    --nx-grid-span: var(--nx-grid-span-sm, var(--nx-grid-span-base, auto));
+  }
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    --nx-grid-columns: var(
+      --nx-grid-columns-md,
+      var(--nx-grid-columns-sm, var(--nx-grid-columns-base, minmax(0, 1fr)))
+    );
+    --nx-grid-gap: var(
+      --nx-grid-gap-md,
+      var(--nx-grid-gap-sm, var(--nx-grid-gap-base, var(--nx-space-4)))
+    );
+  }
+  .item {
+    --nx-grid-span: var(--nx-grid-span-md, var(--nx-grid-span-sm, var(--nx-grid-span-base, auto)));
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    --nx-grid-columns: var(
+      --nx-grid-columns-lg,
+      var(
+        --nx-grid-columns-md,
+        var(--nx-grid-columns-sm, var(--nx-grid-columns-base, minmax(0, 1fr)))
+      )
+    );
+    --nx-grid-gap: var(
+      --nx-grid-gap-lg,
+      var(--nx-grid-gap-md, var(--nx-grid-gap-sm, var(--nx-grid-gap-base, var(--nx-space-4))))
+    );
+  }
+  .item {
+    --nx-grid-span: var(
+      --nx-grid-span-lg,
+      var(--nx-grid-span-md, var(--nx-grid-span-sm, var(--nx-grid-span-base, auto)))
+    );
+  }
+}
+
+@media (min-width: 80rem) {
+  .grid {
+    --nx-grid-columns: var(
+      --nx-grid-columns-xl,
+      var(
+        --nx-grid-columns-lg,
+        var(
+          --nx-grid-columns-md,
+          var(--nx-grid-columns-sm, var(--nx-grid-columns-base, minmax(0, 1fr)))
+        )
+      )
+    );
+    --nx-grid-gap: var(
+      --nx-grid-gap-xl,
+      var(
+        --nx-grid-gap-lg,
+        var(--nx-grid-gap-md, var(--nx-grid-gap-sm, var(--nx-grid-gap-base, var(--nx-space-4))))
+      )
+    );
+  }
+  .item {
+    --nx-grid-span: var(
+      --nx-grid-span-xl,
+      var(
+        --nx-grid-span-lg,
+        var(--nx-grid-span-md, var(--nx-grid-span-sm, var(--nx-grid-span-base, auto)))
+      )
+    );
+  }
+}
