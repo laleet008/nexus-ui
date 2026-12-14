@@ -1,0 +1,70 @@
+.skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  inline-size: 100%;
+  background: var(--nx-color-surface-pressed);
+}
+
+.skeleton[data-variant='text'] {
+  block-size: 0.8em;
+  margin-block: 0.2em;
+  border-radius: var(--nx-radius-sm);
+}
+
+.skeleton[data-variant='rect'] {
+  block-size: var(--nx-space-24);
+  border-radius: var(--nx-radius-surface);
+}
+
+.skeleton[data-variant='circle'] {
+  inline-size: var(--nx-size-control-md);
+  block-size: var(--nx-size-control-md);
+  flex: none;
+  border-radius: var(--nx-radius-full);
+}
+
+.skeleton[data-animation='pulse'] {
+  animation: nx-skeleton-pulse var(--nx-duration-shimmer) var(--nx-ease-standard) infinite;
+}
+
+.skeleton[data-animation='wave']::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--nx-color-surface-hover), transparent);
+  content: '';
+  transform: translateX(-100%);
+  animation: nx-skeleton-wave var(--nx-duration-shimmer) var(--nx-ease-standard) infinite;
+}
+
+[dir='rtl'] .skeleton[data-animation='wave']::after {
+  animation-direction: reverse;
+}
+
+.text {
+  display: grid;
+  inline-size: 100%;
+}
+
+.group {
+  min-inline-size: 0;
+}
+
+@keyframes nx-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes nx-skeleton-wave {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (forced-colors: active) {
+  .skeleton {
+    border: var(--nx-border-width-thin) dashed GrayText;
+    background: Canvas;
+  }
+}

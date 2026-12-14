@@ -257,3 +257,55 @@
   flex-flow: row wrap;
   column-gap: var(--nx-space-6);
 }
+
+/*
+ * Status tones. A component adds this class plus data-tone and reads the
+ * --nx-tone-* variables (with a neutral fallback where it may be used alone).
+ */
+.toned {
+  --nx-tone: var(--nx-color-neutral);
+  --nx-tone-fg: var(--nx-color-neutral-fg);
+  --nx-tone-subtle: var(--nx-color-neutral-subtle);
+  --nx-tone-border: var(--nx-color-neutral-border);
+  --nx-tone-on: var(--nx-color-on-neutral);
+}
+
+.toned[data-tone='accent'] {
+  --nx-tone: var(--nx-color-accent);
+  --nx-tone-fg: var(--nx-color-accent-fg);
+  --nx-tone-subtle: var(--nx-color-accent-subtle);
+  --nx-tone-border: var(--nx-color-accent-border);
+  --nx-tone-on: var(--nx-color-on-accent);
+}
+
+.toned[data-tone='info'] {
+  --nx-tone: var(--nx-color-info);
+  --nx-tone-fg: var(--nx-color-info-fg);
+  --nx-tone-subtle: var(--nx-color-info-subtle);
+  --nx-tone-border: var(--nx-color-info-border);
+  --nx-tone-on: var(--nx-color-on-info);
+}
+
+.toned[data-tone='success'] {
+  --nx-tone: var(--nx-color-success);
+  --nx-tone-fg: var(--nx-color-success-fg);
+  --nx-tone-subtle: var(--nx-color-success-subtle);
+  --nx-tone-border: var(--nx-color-success-border);
+  --nx-tone-on: var(--nx-color-on-success);
+}
+
+.toned[data-tone='warning'] {
+  --nx-tone: var(--nx-color-warning);
+  --nx-tone-fg: var(--nx-color-warning-fg);
+  --nx-tone-subtle: var(--nx-color-warning-subtle);
+  --nx-tone-border: var(--nx-color-warning-border);
+  --nx-tone-on: var(--nx-color-on-warning);
+}
+
+.toned[data-tone='danger'] {
+  --nx-tone: var(--nx-color-danger);
+  --nx-tone-fg: var(--nx-color-danger-fg);
+  --nx-tone-subtle: var(--nx-color-danger-subtle);
+  --nx-tone-border: var(--nx-color-danger-border);
+  --nx-tone-on: var(--nx-color-on-danger);
+}

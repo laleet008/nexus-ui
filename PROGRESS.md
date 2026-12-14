@@ -79,13 +79,13 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Feedback
 
-- [ ] Alert
-- [ ] Toast
-- [ ] Progress
+- [x] Alert
+- [x] Toast
+- [x] Progress
 - [x] Spinner (built with Inputs for Button loading)
-- [ ] Skeleton
-- [ ] EmptyState
-- [ ] Banner
+- [x] Skeleton
+- [x] EmptyState
+- [x] Banner
 
 ## Data display
 
@@ -135,4 +135,8 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
   Tooltip no longer renames its trigger (Sidebar relies on this). 612 tests; coverage 98.5% /
   94.3%; `count:loc` 31,562.
 - TODO when Badge/Avatar exist: use them in Tabs, Sidebar and Accordion stories.
-- Next: Feedback (Alert, Toast, Progress, Skeleton, EmptyState, Banner).
+- Feedback: 6 components (plus ProgressCircle, SkeletonText, SkeletonGroup). Status tones live in
+  `shared.module.css` (`.toned` + `--nx-tone-*`) and `utils/tones.tsx`; reuse them for Badge/Tag.
+  Toast keeps its list in a ref (`store`) with always-mounted live regions. 662 tests; coverage
+  98.5% / 94.3%; `count:loc` 34,420.
+- Next: Data display (Table, DataGrid, Card, Badge, Tag, Avatar, List, Timeline, Stat, Carousel).

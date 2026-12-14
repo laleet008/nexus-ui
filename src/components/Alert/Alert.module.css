@@ -1,0 +1,104 @@
+.alert {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nx-space-3);
+  padding: var(--nx-space-3) var(--nx-space-4);
+  border: var(--nx-border-width-thin) solid var(--nx-tone-border, var(--nx-color-border));
+  border-inline-start-width: var(--nx-border-width-heavy);
+  border-radius: var(--nx-radius-surface);
+  background: var(--nx-tone-subtle, var(--nx-color-surface-sunken));
+  color: var(--nx-color-fg);
+  font-size: var(--nx-font-size-sm);
+  line-height: var(--nx-line-height-normal);
+}
+
+.alert[data-variant='outline'] {
+  background: var(--nx-color-surface);
+}
+
+.alert[data-variant='solid'] {
+  border-color: var(--nx-tone, var(--nx-color-neutral));
+  background: var(--nx-tone, var(--nx-color-neutral));
+  color: var(--nx-tone-on, var(--nx-color-on-neutral));
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  padding-block-start: var(--nx-space-0-5);
+  color: var(--nx-tone-fg, var(--nx-color-fg-muted));
+  font-size: var(--nx-size-icon-md);
+}
+
+.alert[data-variant='solid'] .icon {
+  color: inherit;
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  gap: var(--nx-space-1);
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  font-weight: var(--nx-font-weight-semibold);
+}
+
+.message {
+  color: var(--nx-color-fg-muted);
+}
+
+.alert[data-variant='solid'] .message {
+  color: inherit;
+}
+
+.message > :first-child {
+  margin-block-start: 0;
+}
+
+.message > :last-child {
+  margin-block-end: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-2);
+  margin-block-start: var(--nx-space-2);
+}
+
+.dismiss {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--nx-size-control-xs);
+  block-size: var(--nx-size-control-xs);
+  margin: calc(-1 * var(--nx-space-1));
+  padding: 0;
+  border: none;
+  border-radius: var(--nx-radius-sm);
+  background: none;
+  color: inherit;
+  font-size: var(--nx-size-icon-md);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.dismiss:hover {
+  background: var(--nx-color-surface-hover);
+  opacity: 1;
+}
+
+.dismiss:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .alert {
+    border-color: CanvasText;
+  }
+}

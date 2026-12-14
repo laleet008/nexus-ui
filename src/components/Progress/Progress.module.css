@@ -1,0 +1,151 @@
+.root {
+  --nx-progress-height: var(--nx-space-2);
+  display: grid;
+  gap: var(--nx-space-1-5);
+  min-inline-size: 0;
+}
+
+.root[data-size='sm'] {
+  --nx-progress-height: var(--nx-space-1);
+}
+
+.root[data-size='lg'] {
+  --nx-progress-height: var(--nx-space-3);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nx-space-3);
+  font-size: var(--nx-font-size-sm);
+}
+
+.label {
+  color: var(--nx-color-fg);
+  font-weight: var(--nx-font-weight-medium);
+}
+
+.value {
+  color: var(--nx-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  overflow: hidden;
+  block-size: var(--nx-progress-height);
+  border-radius: var(--nx-radius-full);
+  background: var(--nx-color-surface-pressed);
+}
+
+.fill {
+  block-size: 100%;
+  inline-size: var(--nx-progress-percent, 0%);
+  border-radius: inherit;
+  background: var(--nx-tone, var(--nx-color-accent));
+  transition: inline-size var(--nx-duration-slow) var(--nx-ease-standard);
+}
+
+.track[data-indeterminate] .fill {
+  inline-size: 40%;
+  animation: nx-progress-slide var(--nx-duration-shimmer) var(--nx-ease-standard) infinite;
+}
+
+[dir='rtl'] .track[data-indeterminate] .fill {
+  animation-direction: reverse;
+}
+
+@keyframes nx-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes nx-progress-spin {
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+/* Circle */
+.circleRoot {
+  --nx-progress-circle: var(--nx-size-control-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-space-2);
+  font-size: var(--nx-font-size-sm);
+}
+
+.circleRoot[data-size='sm'] {
+  --nx-progress-circle: var(--nx-size-icon-lg);
+}
+
+.circleRoot[data-size='lg'] {
+  --nx-progress-circle: var(--nx-size-lg);
+}
+
+.circle {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--nx-progress-circle);
+  block-size: var(--nx-progress-circle);
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  transform: rotate(-90deg);
+}
+
+.circleTrack,
+.circleFill {
+  fill: none;
+  stroke-width: 5;
+}
+
+.circleTrack {
+  stroke: var(--nx-color-surface-pressed);
+}
+
+.circleFill {
+  stroke: var(--nx-tone, var(--nx-color-accent));
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--nx-duration-slow) var(--nx-ease-standard);
+}
+
+.circle[data-indeterminate] .svg {
+  animation: nx-progress-spin var(--nx-duration-spin) var(--nx-ease-linear) infinite;
+}
+
+.circleValue {
+  font-size: var(--nx-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--nx-font-weight-semibold);
+}
+
+.circleRoot[data-size='sm'] .circleValue {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .track {
+    border: var(--nx-border-width-thin) solid CanvasText;
+  }
+  .fill {
+    background: Highlight;
+  }
+  .circleFill {
+    stroke: Highlight;
+  }
+  .circleTrack {
+    stroke: GrayText;
+  }
+}
