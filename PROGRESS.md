@@ -102,9 +102,9 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Examples
 
-- [ ] Admin dashboard
-- [ ] Booking flow
-- [ ] Settings page
+- [x] Admin dashboard
+- [x] Booking flow
+- [x] Settings page
 
 ## Delivery
 
@@ -112,7 +112,7 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 - [ ] GitHub Actions CI
 - [ ] netlify.toml, .nvmrc, LICENSE, README
 - [x] Coverage ≥ 85% enforced
-- [x] `count:loc` ≥ 25,000 (41,624 after Data display)
+- [x] `count:loc` ≥ 25,000 (43,403 after Examples)
 
 ## Log
 
@@ -146,5 +146,10 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
   List use the stretched-link pattern (one link per card or row; trailing actions are raised
   above it). Tabs, Sidebar and Accordion stories now use Badge and Avatar. `StatusTone` is
   exported. 781 tests; coverage 98.4% statements / 94.4% branches; `count:loc` 41,624.
-- Next: Examples (admin dashboard, booking flow, settings page), then delivery (Playwright, CI,
-  netlify.toml, .nvmrc, LICENSE, README).
+- Examples: `src/examples/` holds three full-screen stories built only from the public barrel
+  (`../components`), with layout in `examples.module.css` (tokens only). `examples.test.tsx`
+  renders each through `composeStories`, runs axe and drives a key interaction (palette command,
+  booking validation, two-factor PinInput). Fixed a heading-order issue the axe run found (card
+  titles under the page h1 must be h2). 788 tests; `count:loc` 43,403.
+- Next: delivery (Playwright e2e against the Storybook build, GitHub Actions CI, netlify.toml,
+  .nvmrc, LICENSE, README), then a clean `npm ci` verification.

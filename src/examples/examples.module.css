@@ -1,0 +1,76 @@
+/* Page-level layout for the example screens. Only tokens, like the components. */
+
+.app {
+  display: flex;
+  min-block-size: 100dvh;
+  background: var(--nx-color-bg-subtle);
+  color: var(--nx-color-fg);
+}
+
+.app > nav {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-6);
+  padding-block: var(--nx-space-8);
+}
+
+.pageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--nx-space-4);
+}
+
+.page {
+  min-block-size: 100dvh;
+  padding-block: var(--nx-space-10);
+  background: var(--nx-color-bg-subtle);
+  color: var(--nx-color-fg);
+}
+
+.formSection {
+  display: grid;
+  gap: var(--nx-space-5);
+}
+
+.summary {
+  position: sticky;
+  inset-block-start: var(--nx-space-6);
+}
+
+.fill {
+  inline-size: 100%;
+}
+
+.actionsBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--nx-space-3);
+  padding-block-start: var(--nx-space-4);
+  border-block-start: var(--nx-border-width-thin) solid var(--nx-color-border-subtle);
+}
+
+.dangerZone {
+  border-color: var(--nx-color-danger-border);
+}
+
+@media (width < 48rem) {
+  .app > nav {
+    display: none;
+  }
+}
