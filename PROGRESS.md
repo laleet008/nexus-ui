@@ -108,11 +108,11 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Delivery
 
-- [ ] Playwright e2e for key flows
-- [ ] GitHub Actions CI
-- [ ] netlify.toml, .nvmrc, LICENSE, README
+- [x] Playwright e2e for key flows
+- [x] GitHub Actions CI
+- [x] netlify.toml, .nvmrc, LICENSE, README
 - [x] Coverage ≥ 85% enforced
-- [x] `count:loc` ≥ 25,000 (43,403 after Examples)
+- [x] `count:loc` ≥ 25,000 (43,672 final)
 
 ## Log
 
@@ -151,5 +151,15 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
   renders each through `composeStories`, runs axe and drives a key interaction (palette command,
   booking validation, two-factor PinInput). Fixed a heading-order issue the axe run found (card
   titles under the page h1 must be h2). 788 tests; `count:loc` 43,403.
-- Next: delivery (Playwright e2e against the Storybook build, GitHub Actions CI, netlify.toml,
-  .nvmrc, LICENSE, README), then a clean `npm ci` verification.
+- Delivery: Playwright (`playwright.config.ts`, `e2e/`) serves `storybook-static` with
+  `vite preview` and runs 15 specs on desktop and mobile Chromium (30 tests): the three
+  example flows, menu/combobox/grid behaviour, and axe with colour contrast in light, dark and
+  RTL. The in-browser axe run found two real issues, both fixed: `--nx-color-fg-subtle` was
+  4.36:1 on `bg-subtle` (new primitive `--nx-ink-550`, ink-500 kept for dark-mode control
+  borders), and the dashboard account trigger's name did not include its visible text.
+  `cloc` is now a dev dependency so `count:loc` works after `npm ci`. A top-level `glob`
+  override clears the only audit findings (from Storybook's docgen peer); props tables come
+  from Storybook's docgen server (`services/core/docgen/*.json`). CI runs checks and e2e
+  as two jobs. Clean `npm ci` then every script: all pass. 788 unit tests, 30 e2e; coverage
+  98.5% statements / 94.5% branches / 99.6% functions / 99.7% lines; `count:loc` 43,672.
+- Status: complete. Nothing is pushed.
