@@ -1,6 +1,6 @@
 # Nexus UI — Build Plan
 
-An accessible React component library documented in Storybook and deployed to Netlify.
+An accessible React component library documented in Storybook and deployed to Vercel.
 
 ## Resuming in a new session
 
@@ -72,7 +72,7 @@ e2e/             Playwright specs
 7. Feedback
 8. Data display
 9. Examples (3 screens)
-10. E2E, CI, Netlify, README, coverage, final verification
+10. E2E, CI, Vercel, README, coverage, final verification
 
 After each phase: `lint`, `typecheck`, `test`, `build` must pass, then a Conventional
 Commit and an update to `PROGRESS.md`.

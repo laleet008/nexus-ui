@@ -110,7 +110,7 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 - [x] Playwright e2e for key flows
 - [x] GitHub Actions CI
-- [x] netlify.toml, .nvmrc, LICENSE, README
+- [x] vercel.json, .nvmrc, LICENSE, README (deployment moved from Netlify to Vercel)
 - [x] Coverage ≥ 85% enforced
 - [x] `count:loc` ≥ 25,000 (43,672 final)
 

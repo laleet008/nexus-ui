@@ -37,7 +37,7 @@ npm run dev          # Storybook on http://localhost:6006
 | `npm run test:e2e`        | Playwright tests against the built Storybook (run `build-storybook` first)    |
 | `npm run lint`            | ESLint, including jsx-a11y, with no warnings allowed                          |
 | `npm run typecheck`       | TypeScript in strict mode                                                     |
-| `npm run build-storybook` | Static Storybook in `storybook-static/` (what Netlify deploys)                |
+| `npm run build-storybook` | Static Storybook in `storybook-static/` (what Vercel deploys)                 |
 | `npm run count:loc`       | Lines of hand-written `.ts`, `.tsx` and `.css` in `src` and `e2e` (cloc)      |
 
 The first time you run the end-to-end tests, install the browser:
@@ -148,6 +148,13 @@ export function App() {
 - **Screen reader testing** is automated and rule-based. The components have not yet been
   tested by hand with NVDA, JAWS, VoiceOver and TalkBack.
 - **Not published to npm yet.** Use it from source or a local build.
+
+## Deployment
+
+The Storybook site deploys to Vercel from `vercel.json`: Vercel runs `npm ci` and
+`npm run build-storybook`, then serves `storybook-static/`. It uses Node 22, taken from
+`engines` in `package.json`. Pushes to `main` deploy to production, and pull requests
+get preview deployments.
 
 ## Licence
 
