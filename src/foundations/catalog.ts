@@ -3,6 +3,13 @@
 export const PALETTES = ['ink', 'iris', 'jade', 'amber', 'ruby', 'sky'] as const;
 export const PALETTE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
+/** Steps of one palette: ink has an extra 550 step for subtle text on tinted surfaces. */
+export function paletteSteps(palette: (typeof PALETTES)[number]): readonly number[] {
+  return palette === 'ink'
+    ? [...PALETTE_STEPS.slice(0, 6), 550, ...PALETTE_STEPS.slice(6)]
+    : PALETTE_STEPS;
+}
+
 export interface TokenEntry {
   name: string;
   usage: string;

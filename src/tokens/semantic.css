@@ -24,7 +24,7 @@
   /* Text */
   --nx-color-fg: light-dark(var(--nx-ink-900), var(--nx-ink-50));
   --nx-color-fg-muted: light-dark(var(--nx-ink-600), var(--nx-ink-300));
-  --nx-color-fg-subtle: light-dark(var(--nx-ink-500), var(--nx-ink-400));
+  --nx-color-fg-subtle: light-dark(var(--nx-ink-550), var(--nx-ink-400));
   --nx-color-fg-disabled: light-dark(var(--nx-ink-400), var(--nx-ink-600));
   --nx-color-fg-inverse: light-dark(var(--nx-white), var(--nx-ink-950));
   --nx-color-fg-link: light-dark(var(--nx-iris-700), var(--nx-iris-300));

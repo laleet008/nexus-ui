@@ -215,8 +215,8 @@ function Notifications() {
 function AccountMenu() {
   return (
     <Menu>
-      <MenuTrigger variant="ghost" aria-label="Account: Ana Lima">
-        <Avatar name="Ana Lima" size="xs" decorative />
+      <MenuTrigger variant="ghost" startIcon={<Avatar name="Ana Lima" size="xs" decorative />}>
+        Ana Lima
       </MenuTrigger>
       <MenuContent>
         <MenuItem icon={<UserIcon />}>Profile</MenuItem>

@@ -10,6 +10,8 @@
   --nx-ink-300: #c5ccd8;
   --nx-ink-400: #98a2b3;
   --nx-ink-500: #6b7588;
+  /* Extra step: subtle text that keeps 4.5:1 on ink-50 to ink-200 surfaces. */
+  --nx-ink-550: #5c6578;
   --nx-ink-600: #4f586a;
   --nx-ink-700: #3a4253;
   --nx-ink-800: #262c38;
