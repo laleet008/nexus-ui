@@ -56,9 +56,21 @@ export * from './Stepper';
 export * from './Navbar';
 export * from './Sidebar';
 export * from './TreeView';
+// Feedback
 export * from './Alert';
 export * from './Banner';
 export * from './Progress';
 export * from './Skeleton';
 export * from './EmptyState';
 export * from './Toast';
+// Data display
+export * from './Table';
+export * from './DataGrid';
+export * from './Card';
+export * from './Badge';
+export * from './Tag';
+export * from './Avatar';
+export * from './List';
+export * from './Timeline';
+export * from './Stat';
+export * from './Carousel';

@@ -1,0 +1,26 @@
+export {
+  Table,
+  TableBody,
+  TableCell,
+  TableFoot,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+  type CellAlign,
+  type TableBodyProps,
+  type TableCellProps,
+  type TableDensity,
+  type TableHeaderCellProps,
+  type TableProps,
+  type TableRowProps,
+  type TableVariant,
+} from './Table';
+export {
+  compareValues,
+  sortRows,
+  useTableSort,
+  type SortAccessor,
+  type SortDirection,
+  type SortState,
+  type TableSortOptions,
+} from './useTableSort';

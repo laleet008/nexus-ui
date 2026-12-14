@@ -1,0 +1,230 @@
+.card {
+  --nx-card-padding: var(--nx-space-5);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: var(--nx-border-width-thin) solid var(--nx-color-border);
+  border-radius: var(--nx-radius-lg);
+  background: var(--nx-color-surface);
+  color: var(--nx-color-fg);
+  transition:
+    border-color var(--nx-duration-fast) var(--nx-ease-standard),
+    box-shadow var(--nx-duration-fast) var(--nx-ease-standard),
+    transform var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.card[data-padding='none'] {
+  --nx-card-padding: 0;
+}
+
+.card[data-padding='sm'] {
+  --nx-card-padding: var(--nx-space-3);
+}
+
+.card[data-padding='lg'] {
+  --nx-card-padding: var(--nx-space-8);
+}
+
+.card[data-variant='elevated'] {
+  border-color: var(--nx-color-border-subtle);
+  background: var(--nx-color-surface-raised);
+  box-shadow: var(--nx-shadow-md);
+}
+
+.card[data-variant='filled'] {
+  border-color: transparent;
+  background: var(--nx-color-bg-muted);
+}
+
+.card[data-selected] {
+  border-color: var(--nx-color-accent);
+  box-shadow: 0 0 0 var(--nx-border-width-thin) var(--nx-color-accent);
+}
+
+/* A card that holds a stretched title link reacts as a whole. */
+.card:has(.link):hover {
+  border-color: var(--nx-color-border-strong);
+  box-shadow: var(--nx-shadow-lg);
+  transform: translateY(calc(var(--nx-space-0-5) * -1));
+}
+
+.card:has(.link:focus-visible) {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.section {
+  padding: var(--nx-card-padding);
+}
+
+.section + .section {
+  padding-block-start: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nx-space-3);
+}
+
+.headerMedia {
+  flex: none;
+}
+
+.headerText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nx-space-1);
+  min-inline-size: 0;
+}
+
+.headerAction {
+  flex: none;
+  margin-block: calc(var(--nx-space-1) * -1);
+  margin-inline-end: calc(var(--nx-space-1) * -1);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--nx-font-size-lg);
+  font-weight: var(--nx-font-weight-semibold);
+  line-height: var(--nx-line-height-snug);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--nx-z-base);
+}
+
+.raised {
+  position: relative;
+  z-index: var(--nx-z-raised);
+}
+
+.description {
+  margin: 0;
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-sm);
+  line-height: var(--nx-line-height-normal);
+}
+
+.body {
+  flex: 1;
+  font-size: var(--nx-font-size-sm);
+  line-height: var(--nx-line-height-relaxed);
+}
+
+.body > :first-child {
+  margin-block-start: 0;
+}
+
+.body > :last-child {
+  margin-block-end: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nx-space-2);
+}
+
+.footer[data-justify='end'] {
+  justify-content: flex-end;
+}
+
+.footer[data-justify='between'] {
+  justify-content: space-between;
+}
+
+.footer[data-divided] {
+  margin-block-start: auto;
+  border-block-start: var(--nx-border-width-thin) solid var(--nx-color-border-subtle);
+}
+
+.section + .footer[data-divided] {
+  padding-block-start: var(--nx-card-padding);
+}
+
+.media {
+  flex: none;
+  overflow: hidden;
+}
+
+.media img,
+.media video {
+  display: block;
+  inline-size: 100%;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-3);
+}
+
+.card[data-orientation='horizontal'] {
+  display: grid;
+  grid-template-columns: minmax(8rem, 2fr) 3fr;
+  grid-auto-flow: dense;
+}
+
+.card[data-orientation='horizontal'] > .media {
+  grid-row: 1 / span 10;
+  grid-column: 1;
+}
+
+.card[data-orientation='horizontal'] > :not(.media) {
+  grid-column: 2;
+}
+
+.card[data-orientation='horizontal'] > .media + .section {
+  padding-block-start: var(--nx-card-padding);
+}
+
+@media (width < 36rem) {
+  .card[data-orientation='horizontal'] {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:has(.link):hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border-color: CanvasText;
+  }
+
+  .card[data-selected] {
+    border-color: Highlight;
+    outline: var(--nx-border-width-thick) solid Highlight;
+  }
+}

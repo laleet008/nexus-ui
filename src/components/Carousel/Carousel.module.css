@@ -1,0 +1,161 @@
+.carousel {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    'viewport viewport'
+    'indicators controls';
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--nx-space-3);
+  min-inline-size: 0;
+}
+
+.viewport {
+  grid-area: viewport;
+  overflow: hidden;
+  border-radius: var(--nx-radius-lg);
+  touch-action: pan-y;
+}
+
+.track {
+  /* Set inline from the current index; defaults keep the first slide in view. */
+  --nx-carousel-index: 0;
+  --nx-carousel-per-view: 1;
+  display: flex;
+  transform: translateX(calc(var(--nx-carousel-index) * -100% / var(--nx-carousel-per-view)));
+  transition: transform var(--nx-duration-slow) var(--nx-ease-standard);
+}
+
+.track:dir(rtl) {
+  transform: translateX(calc(var(--nx-carousel-index) * 100% / var(--nx-carousel-per-view)));
+}
+
+.slide {
+  box-sizing: border-box;
+  flex: 0 0 calc(100% / var(--nx-carousel-per-view));
+  min-inline-size: 0;
+}
+
+.track:has(> .slide + .slide) > .slide {
+  padding-inline: calc(var(--nx-space-2) * min(1, var(--nx-carousel-per-view) - 1));
+}
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  gap: var(--nx-space-1);
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--nx-size-control-md);
+  block-size: var(--nx-size-control-md);
+  padding: 0;
+  border: var(--nx-border-width-thin) solid var(--nx-color-border);
+  border-radius: var(--nx-radius-full);
+  background: var(--nx-color-surface);
+  color: var(--nx-color-fg);
+  font-size: var(--nx-size-icon-md);
+  cursor: pointer;
+  transition: background-color var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.control:hover:not(:disabled) {
+  background: var(--nx-color-surface-hover);
+}
+
+.control:disabled {
+  color: var(--nx-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.control:focus-visible,
+.indicator:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.flip:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* Two bars while playing (pause), a triangle while stopped (play). */
+.playIcon {
+  inline-size: var(--nx-space-2-5);
+  block-size: var(--nx-space-3);
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.playIcon[data-playing] {
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
+}
+
+.indicators {
+  grid-area: indicators;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-1);
+}
+
+/* A 24px target around a small visible dot (WCAG 2.5.8). */
+.indicator {
+  position: relative;
+  inline-size: var(--nx-size-xs);
+  block-size: var(--nx-size-xs);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nx-radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.indicator::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: var(--nx-space-2);
+  block-size: var(--nx-space-2);
+  border: var(--nx-border-width-thin) solid var(--nx-color-fg-subtle);
+  border-radius: var(--nx-radius-full);
+  transform: translate(-50%, -50%);
+  transition:
+    inline-size var(--nx-duration-fast) var(--nx-ease-standard),
+    background-color var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.indicator:hover::before {
+  background: var(--nx-color-fg-subtle);
+}
+
+.indicator[aria-current='true']::before {
+  inline-size: var(--nx-space-5);
+  border-color: var(--nx-color-accent);
+  background: var(--nx-color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .control,
+  .indicator::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .indicator::before {
+    border-color: ButtonText;
+  }
+
+  .indicator[aria-current='true']::before {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .playIcon {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}

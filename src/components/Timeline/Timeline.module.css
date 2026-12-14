@@ -1,0 +1,162 @@
+.timeline {
+  --nx-timeline-marker: var(--nx-space-3);
+  --nx-timeline-gap: var(--nx-space-6);
+  --nx-timeline-line: var(--nx-border-width-thick);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline[data-density='compact'] {
+  --nx-timeline-gap: var(--nx-space-3);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--nx-timeline-rail, var(--nx-timeline-marker)) 1fr;
+  column-gap: var(--nx-space-3);
+  padding-block-end: var(--nx-timeline-gap);
+}
+
+.item[data-icon] {
+  --nx-timeline-rail: var(--nx-size-sm);
+}
+
+/* The line runs from below this marker to the next one. */
+.item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--nx-timeline-marker-end, calc(var(--nx-timeline-marker) + var(--nx-space-2))) 0;
+  inset-inline-start: calc(var(--nx-timeline-rail, var(--nx-timeline-marker)) / 2);
+  border-inline-start: var(--nx-timeline-line) solid var(--nx-color-border);
+  transform: translateX(-50%);
+}
+
+.item:not(:last-child):dir(rtl)::before {
+  transform: translateX(50%);
+}
+
+.item[data-icon]:not(:last-child)::before {
+  --nx-timeline-marker-end: calc(var(--nx-size-sm) + var(--nx-space-1));
+}
+
+.item[data-pending]:not(:last-child)::before {
+  border-inline-start-style: dashed;
+}
+
+.marker {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  inline-size: var(--nx-timeline-marker);
+  block-size: var(--nx-timeline-marker);
+  margin-block-start: var(--nx-space-1);
+  border: var(--nx-timeline-line) solid var(--nx-tone, var(--nx-color-border-strong));
+  border-radius: var(--nx-radius-full);
+  background: var(--nx-tone, var(--nx-color-border-strong));
+  color: var(--nx-tone-fg, var(--nx-color-fg-muted));
+}
+
+.item[data-icon] .marker {
+  inline-size: var(--nx-size-sm);
+  block-size: var(--nx-size-sm);
+  margin-block-start: calc(var(--nx-space-1) * -1);
+  border-width: var(--nx-border-width-thin);
+  border-color: var(--nx-tone-border, var(--nx-color-border));
+  background: var(--nx-tone-subtle, var(--nx-color-surface));
+  font-size: var(--nx-size-icon-md);
+}
+
+.item[data-pending] .marker {
+  background: var(--nx-color-surface);
+}
+
+.body {
+  min-inline-size: 0;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nx-space-1) var(--nx-space-3);
+}
+
+.title {
+  font-weight: var(--nx-font-weight-semibold);
+  line-height: var(--nx-line-height-snug);
+}
+
+.time {
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.content {
+  margin-block-start: var(--nx-space-1);
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-sm);
+  line-height: var(--nx-line-height-normal);
+}
+
+.content > :first-child {
+  margin-block-start: 0;
+}
+
+.content > :last-child {
+  margin-block-end: 0;
+}
+
+/* Alternate: the rail sits in the middle and events swap sides. */
+@media (width >= 48rem) {
+  .timeline[data-align='alternate'] > .item {
+    grid-template-columns: 1fr var(--nx-timeline-rail, var(--nx-timeline-marker)) 1fr;
+  }
+
+  .timeline[data-align='alternate'] > .item > .marker {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .timeline[data-align='alternate'] > .item > .body {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .timeline[data-align='alternate'] > .item:nth-child(even) > .body {
+    grid-column: 1;
+    text-align: end;
+  }
+
+  .timeline[data-align='alternate'] > .item:nth-child(even) .heading {
+    flex-direction: row-reverse;
+  }
+
+  .timeline[data-align='alternate'] > .item:not(:last-child)::before {
+    inset-inline-start: 50%;
+  }
+}
+
+@media (forced-colors: active) {
+  .marker {
+    border-color: CanvasText;
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .item[data-pending] .marker,
+  .item[data-icon] .marker {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .item:not(:last-child)::before {
+    border-color: CanvasText;
+  }
+}

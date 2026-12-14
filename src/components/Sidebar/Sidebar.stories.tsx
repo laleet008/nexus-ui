@@ -10,6 +10,7 @@ import {
   SettingsIcon,
   UsersIcon,
 } from '../../icons';
+import { Avatar } from '../Avatar';
 import { Drawer } from '../Drawer';
 import { IconButton } from '../IconButton';
 import { HStack } from '../Stack';
@@ -103,9 +104,12 @@ const header = (
 );
 
 const footer = (
-  <Text as="span" size="sm" truncate>
-    Signed in as Ana Lima
-  </Text>
+  <HStack gap="2" align="center">
+    <Avatar name="Ana Lima" size="sm" status="online" decorative />
+    <Text as="span" size="sm" truncate>
+      Signed in as Ana Lima
+    </Text>
+  </HStack>
 );
 
 export const Default: Story = {

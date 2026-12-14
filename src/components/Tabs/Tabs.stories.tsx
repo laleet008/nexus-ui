@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { componentDocs } from '../../docs/componentDocs';
 import { BellIcon, CreditCardIcon, LockIcon, UserIcon } from '../../icons';
+import { Badge } from '../Badge';
 import { FormField } from '../FormField';
 import { Input } from '../Input';
 import { Switch } from '../Switch';
@@ -95,7 +96,11 @@ function AccountTabs(props: Omit<Parameters<typeof Tabs>[0], 'children'>) {
         <Tab value="security" icon={<LockIcon />}>
           Security
         </Tab>
-        <Tab value="notifications" icon={<BellIcon />}>
+        <Tab
+          value="notifications"
+          icon={<BellIcon />}
+          badge={<Badge count={3} tone="accent" size="sm" label="3 unread" />}
+        >
           Notifications
         </Tab>
         <Tab value="billing" icon={<CreditCardIcon />} disabled>

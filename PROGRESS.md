@@ -89,16 +89,16 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 
 ## Data display
 
-- [ ] Table
-- [ ] DataGrid
-- [ ] Card
-- [ ] Badge
-- [ ] Tag
-- [ ] Avatar
-- [ ] List
-- [ ] Timeline
-- [ ] Stat
-- [ ] Carousel
+- [x] Table
+- [x] DataGrid
+- [x] Card
+- [x] Badge
+- [x] Tag
+- [x] Avatar
+- [x] List
+- [x] Timeline
+- [x] Stat
+- [x] Carousel
 
 ## Examples
 
@@ -112,7 +112,7 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
 - [ ] GitHub Actions CI
 - [ ] netlify.toml, .nvmrc, LICENSE, README
 - [x] Coverage ≥ 85% enforced
-- [ ] `count:loc` ≥ 25,000
+- [x] `count:loc` ≥ 25,000 (41,624 after Data display)
 
 ## Log
 
@@ -134,9 +134,17 @@ Legend: `[x]` done (component, styles, tests incl. axe, stories with docs) · `[
   (not menus); TreeView is data-driven (`treeUtils.ts`) with lazy loading. A disabled `type="label"`
   Tooltip no longer renames its trigger (Sidebar relies on this). 612 tests; coverage 98.5% /
   94.3%; `count:loc` 31,562.
-- TODO when Badge/Avatar exist: use them in Tabs, Sidebar and Accordion stories.
 - Feedback: 6 components (plus ProgressCircle, SkeletonText, SkeletonGroup). Status tones live in
   `shared.module.css` (`.toned` + `--nx-tone-*`) and `utils/tones.tsx`; reuse them for Badge/Tag.
   Toast keeps its list in a ref (`store`) with always-mounted live regions. 662 tests; coverage
   98.5% / 94.3%; `count:loc` 34,420.
-- Next: Data display (Table, DataGrid, Card, Badge, Tag, Avatar, List, Timeline, Stat, Carousel).
+- Data display: 10 components (plus TagGroup, AvatarGroup, StatGroup, Sparkline, Card parts).
+  Table exports `useTableSort`/`sortRows`/`compareValues` (empty values last, stable, natural
+  order), which DataGrid reuses. DataGrid is div-based (`role="grid"`) with a roving tab index,
+  virtualised rows (`getRowRange`, active row always rendered), toolbar search plus column
+  `filterOptions`, single/multiple selection, and resizing by pointer or Alt+arrows. Card and
+  List use the stretched-link pattern (one link per card or row; trailing actions are raised
+  above it). Tabs, Sidebar and Accordion stories now use Badge and Avatar. `StatusTone` is
+  exported. 781 tests; coverage 98.4% statements / 94.4% branches; `count:loc` 41,624.
+- Next: Examples (admin dashboard, booking flow, settings page), then delivery (Playwright, CI,
+  netlify.toml, .nvmrc, LICENSE, README).

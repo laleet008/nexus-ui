@@ -16,3 +16,4 @@ export {
   type ShadowToken,
   type SpaceToken,
 } from './utils';
+export type { StatusTone } from './utils/tones';

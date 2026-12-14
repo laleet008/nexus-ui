@@ -1,0 +1,192 @@
+.tag {
+  --nx-tag-height: var(--nx-size-control-sm);
+  --nx-tag-padding: var(--nx-space-2-5);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  block-size: var(--nx-tag-height);
+  border: var(--nx-border-width-thin) solid var(--nx-tone-border, var(--nx-color-neutral-border));
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-tone-subtle, var(--nx-color-neutral-subtle));
+  color: var(--nx-tone-fg, var(--nx-color-neutral-fg));
+  font-size: var(--nx-font-size-sm);
+  font-weight: var(--nx-font-weight-medium);
+  line-height: var(--nx-line-height-none);
+  vertical-align: middle;
+}
+
+.tag[data-size='sm'] {
+  --nx-tag-height: var(--nx-size-control-xs);
+  --nx-tag-padding: var(--nx-space-2);
+  font-size: var(--nx-font-size-xs);
+}
+
+.tag[data-size='lg'] {
+  --nx-tag-height: var(--nx-size-control-md);
+  --nx-tag-padding: var(--nx-space-3);
+  font-size: var(--nx-font-size-md);
+}
+
+.tag[data-variant='solid'] {
+  border-color: transparent;
+  background: var(--nx-tone, var(--nx-color-neutral));
+  color: var(--nx-tone-on, var(--nx-color-on-neutral));
+}
+
+.tag[data-variant='outline'] {
+  background: transparent;
+}
+
+.tag > .icon,
+.tag > .label,
+.toggle {
+  padding-inline-start: var(--nx-tag-padding);
+}
+
+.tag > .label,
+.toggle {
+  padding-inline-end: var(--nx-tag-padding);
+}
+
+.tag > .icon + .label,
+.toggle .icon + .label {
+  padding-inline-start: var(--nx-space-1-5);
+}
+
+.toggle .label {
+  padding: 0;
+}
+
+.tag[data-removable] > .label,
+.tag[data-removable] .toggle {
+  padding-inline-end: var(--nx-space-1);
+}
+
+.label {
+  overflow: hidden;
+  min-inline-size: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--nx-size-icon-sm);
+}
+
+.toggle,
+.remove {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--nx-duration-fast) var(--nx-ease-standard);
+}
+
+.toggle {
+  border-radius: inherit;
+}
+
+.toggle:focus-visible,
+.remove:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.remove {
+  justify-content: center;
+  flex: none;
+  inline-size: var(--nx-tag-height);
+  padding: 0;
+  border-radius: var(--nx-radius-sm);
+  font-size: var(--nx-size-icon-sm);
+}
+
+.toggle:hover:not(:disabled),
+.remove:hover:not(:disabled) {
+  /* Tinted from the text colour so hover works on every tone and variant. */
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.tag[data-selected] {
+  border-color: var(--nx-tone, var(--nx-color-accent));
+  background: var(--nx-tone, var(--nx-color-accent));
+  color: var(--nx-tone-on, var(--nx-color-on-accent));
+}
+
+.tag[data-selected] .toggle::before {
+  content: '';
+  inline-size: var(--nx-space-2);
+  block-size: var(--nx-space-1);
+  margin-inline-end: var(--nx-space-1-5);
+  border-block-end: var(--nx-border-width-thick) solid currentColor;
+  border-inline-start: var(--nx-border-width-thick) solid currentColor;
+  transform: translateY(calc(var(--nx-space-1) * -0.5)) rotate(-45deg);
+}
+
+.tag[data-disabled] {
+  border-color: var(--nx-color-border);
+  background: var(--nx-color-surface-sunken);
+  color: var(--nx-color-fg-disabled);
+}
+
+.tag[data-disabled] .toggle,
+.tag[data-disabled] .remove {
+  cursor: not-allowed;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group:focus-visible {
+  outline: var(--nx-focus-ring-width) solid var(--nx-color-focus-ring);
+  outline-offset: var(--nx-focus-ring-offset);
+}
+
+.item {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.empty {
+  color: var(--nx-color-fg-muted);
+  font-size: var(--nx-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .remove {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tag {
+    border-color: CanvasText;
+  }
+
+  .tag[data-selected] {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .tag[data-disabled] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

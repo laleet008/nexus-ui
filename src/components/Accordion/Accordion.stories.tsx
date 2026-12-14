@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { componentDocs } from '../../docs/componentDocs';
-import { CreditCardIcon, MapPinIcon, UserIcon } from '../../icons';
+import { CreditCardIcon, MapPinIcon } from '../../icons';
+import { Avatar } from '../Avatar';
+import { Badge } from '../Badge';
 import { Button } from '../Button';
 import { FormField } from '../FormField';
 import { Input } from '../Input';
 import { HStack, VStack } from '../Stack';
-import { Text } from '../Typography';
 import {
   Accordion,
   AccordionContent,
@@ -129,7 +130,11 @@ export const WithIconsAndDetails: Story = {
   render: () => (
     <Accordion variant="separated" defaultValue={['address']}>
       <AccordionItem value="contact">
-        <AccordionTrigger icon={<UserIcon />} description="Ana Lima, ana@example.com">
+        <AccordionTrigger
+          icon={<Avatar name="Ana Lima" size="xs" decorative />}
+          description="Ana Lima, ana@example.com"
+          meta={<Badge tone="success">Complete</Badge>}
+        >
           Contact
         </AccordionTrigger>
         <AccordionContent>
@@ -143,9 +148,9 @@ export const WithIconsAndDetails: Story = {
           icon={<MapPinIcon />}
           description="Needed for delivery"
           meta={
-            <Text as="span" size="sm" tone="danger">
+            <Badge tone="danger" dot>
               Incomplete
-            </Text>
+            </Badge>
           }
         >
           Delivery address
